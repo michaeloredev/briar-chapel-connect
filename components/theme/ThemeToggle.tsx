@@ -19,7 +19,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       aria-checked={ready ? theme === 'dark' : false}
       aria-label="Dark mode"
       onClick={toggleTheme}
-      className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-slate-900 border-slate-300 bg-slate-200 hover:bg-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600 ${className}`}
+      className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-slate-900 border-slate-300 bg-slate-200 hover:bg-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600 ${className}`}
     >
       <Sun
         aria-hidden="true"
@@ -27,7 +27,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       />
       <Moon
         aria-hidden="true"
-        className="pointer-events-none absolute right-1.5 h-4 w-4 text-slate-400 opacity-40 transition-opacity dark:text-blue-300 dark:opacity-100"
+        className="pointer-events-none absolute right-1.5 h-4 w-4 text-slate-400 opacity-40 transition-opacity dark:text-brand-300 dark:opacity-100"
       />
       <span
         aria-hidden="true"

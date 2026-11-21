@@ -61,7 +61,7 @@ export default function NewsPostActions({ id, pinned, canDelete, canPin }: Props
           type="button"
           onClick={togglePin}
           disabled={pinning}
-          className={`${button} text-slate-600 hover:bg-slate-100 focus:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-700`}
+          className={`${button} text-slate-600 hover:bg-slate-100 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700`}
         >
           {pinned ? <PinOff className="h-3.5 w-3.5" aria-hidden /> : <Pin className="h-3.5 w-3.5" aria-hidden />}
           {pinned ? 'Unpin' : 'Pin'}

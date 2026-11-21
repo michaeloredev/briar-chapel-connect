@@ -37,7 +37,7 @@ export default function UpcomingEvents({
           <li key={event.id}>
             <Link
               href={`/events/${event.id}`}
-              className="flex items-center gap-4 rounded-xl bg-slate-50 p-3 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-900/50 dark:hover:bg-slate-900"
+              className="flex items-center gap-4 rounded-xl bg-slate-50 p-3 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900/50 dark:hover:bg-slate-900"
             >
               <DateTile iso={event.date} category={event.category} />
               <span className="flex min-w-0 flex-col gap-0.5">

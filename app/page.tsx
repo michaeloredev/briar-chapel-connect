@@ -87,7 +87,7 @@ export default async function Home() {
           <div className="flex flex-col gap-6">
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
               Your neighborhood,
-              <span className="block text-blue-600 dark:text-blue-400">all in one place</span>
+              <span className="block text-brand-600 dark:text-brand-400">all in one place</span>
             </h2>
             <p className="max-w-xl text-lg sm:text-xl text-slate-600 dark:text-slate-300">
               Find local services, buy and sell with neighbors, and never miss what&apos;s happening around Briar Chapel.
@@ -95,14 +95,14 @@ export default async function Home() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/events"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-blue-600 px-6 font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
               >
                 See what&apos;s on
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 href="/marketplace"
-                className="inline-flex min-h-12 items-center rounded-full border-2 border-blue-600 px-6 font-semibold text-blue-600 hover:bg-blue-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-slate-800 dark:focus:ring-offset-slate-900"
+                className="inline-flex min-h-12 items-center rounded-full border-2 border-brand-600 px-6 font-semibold text-brand-600 hover:bg-brand-50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:border-brand-400 dark:text-brand-400 dark:hover:bg-slate-800 dark:focus:ring-offset-slate-900"
               >
                 Browse the marketplace
               </Link>
@@ -113,7 +113,7 @@ export default async function Home() {
           <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">Coming up</h3>
-              <Link href="/events" className="text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+              <Link href="/events" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
                 All events
               </Link>
             </div>
@@ -149,17 +149,17 @@ export default async function Home() {
             <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
               <div className="flex items-center justify-between gap-3">
                 <h2 id="latest-news" className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-                  <Newspaper className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden />
+                  <Newspaper className="h-5 w-5 text-brand-600 dark:text-brand-400" aria-hidden />
                   Latest from the neighborhood
                 </h2>
-                <Link href="/news" className="text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                <Link href="/news" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
                   See all
                 </Link>
               </div>
               {latestNews.length === 0 ? (
                 <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-slate-600 dark:bg-slate-900/50 dark:text-slate-300">
                   No posts yet.{' '}
-                  <Link href="/news" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+                  <Link href="/news" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
                     Share something with your neighbors
                   </Link>
                   .
@@ -197,7 +197,7 @@ export default async function Home() {
           <section aria-labelledby="news-teaser" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
             <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300">
                   <Newspaper className="h-6 w-6" aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1">
@@ -216,7 +216,7 @@ export default async function Home() {
               {/* /news is protected: middleware sends a signed-out visitor to sign in, then back here. */}
               <Link
                 href="/news"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-blue-600 px-6 font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
               >
                 Sign in to read
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -235,14 +235,14 @@ export default async function Home() {
               <Link
                 key={href}
                 href={href}
-                className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-800"
+                className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800"
               >
                 <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${tile}`}>
                   <Icon className="h-6 w-6" aria-hidden />
                 </span>
                 <span className="text-xl font-semibold text-slate-900 dark:text-white">{title}</span>
                 <span className="text-slate-600 dark:text-slate-300">{description}</span>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-blue-600 dark:text-blue-400">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-brand-600 dark:text-brand-400">
                   {cta}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
@@ -253,7 +253,7 @@ export default async function Home() {
 
         {/* Call to action */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-blue-50 p-8 sm:p-10 dark:bg-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-brand-50 p-8 sm:p-10 dark:bg-slate-800">
             <div className="flex max-w-2xl flex-col gap-2">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Got something to share?</h2>
               <p className="text-lg text-slate-600 dark:text-slate-300">
@@ -262,7 +262,7 @@ export default async function Home() {
             </div>
             <Link
               href="/marketplace"
-              className="inline-flex min-h-12 items-center rounded-full bg-blue-600 px-7 font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
+              className="inline-flex min-h-12 items-center rounded-full bg-brand-600 px-7 font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
             >
               List an item
             </Link>
@@ -280,7 +280,7 @@ export default async function Home() {
           <div className="flex items-center gap-6">
             <Link
               href="/support"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <LifeBuoy className="h-4 w-4" aria-hidden />
               Support
@@ -288,7 +288,7 @@ export default async function Home() {
             <a
               href="#top"
               aria-label="Back to top"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
             >
               <ArrowUp className="h-5 w-5" aria-hidden />
             </a>

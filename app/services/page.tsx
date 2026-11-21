@@ -25,7 +25,7 @@ export default function ServicesPage() {
                 <Link
                   key={item.slug}
                   href={`/services/${section.slug}/${item.slug}`}
-                  className="block rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="block rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
                 >
                   <GridCard
                     icon={item.icon}

@@ -29,7 +29,7 @@ export default function GroupCard({ id, title, description, location, type, imag
     // The title link stretches over the whole card through its ::after, so the
     // card is one click target without wrapping the Join button in a link;
     // the button sits above it (relative z-10) to stay clickable on its own.
-    <article className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-500 dark:border-slate-700 dark:bg-slate-800">
+    <article className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-500 dark:border-slate-700 dark:bg-slate-800">
       <div className="flex items-start gap-4">
         {imageUrl ? (
           <img
@@ -53,7 +53,7 @@ export default function GroupCard({ id, title, description, location, type, imag
           <h3>
             <Link
               href={`/groups/${id}`}
-              className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 focus:outline-none after:absolute after:inset-0 after:rounded-2xl dark:text-white dark:group-hover:text-blue-400"
+              className="text-lg font-semibold text-slate-900 group-hover:text-brand-600 focus:outline-none after:absolute after:inset-0 after:rounded-2xl dark:text-white dark:group-hover:text-brand-400"
             >
               {title}
             </Link>
@@ -74,7 +74,7 @@ export default function GroupCard({ id, title, description, location, type, imag
               </span>
             ) : null}
             {isMember ? (
-              <span className="rounded-full border border-blue-400 px-2 py-0.5 text-xs font-medium text-blue-500 dark:border-blue-400 dark:text-blue-400">
+              <span className="rounded-full border border-brand-400 px-2 py-0.5 text-xs font-medium text-brand-500 dark:border-brand-400 dark:text-brand-400">
                 Member
               </span>
             ) : null}
@@ -96,18 +96,18 @@ export default function GroupCard({ id, title, description, location, type, imag
         {isPrivate && !isMember ? (
           // Asking to join takes a note, so it happens on the group's page;
           // the whole card already links there.
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-600 px-4 py-1.5 text-sm font-semibold text-blue-600 dark:border-blue-400 dark:text-blue-400" aria-hidden>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-600 px-4 py-1.5 text-sm font-semibold text-brand-600 dark:border-brand-400 dark:text-brand-400" aria-hidden>
             <Lock className="h-3.5 w-3.5" />
             Request to join
           </span>
         ) : isOwner ? (
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+          <span className="rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
             Owner
           </span>
         ) : (
           <JoinGroupButton groupId={id} isMember={isMember} className="relative z-10" />
         )}
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400" aria-hidden>
+        <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400" aria-hidden>
           View group
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </span>

@@ -44,7 +44,7 @@ export default function GroupReviewButtons({ groupId, title, redirectTo }: { gro
               setBusy(false);
             }
           }}
-          className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
         >
           <Check className="h-4 w-4" aria-hidden />
           {busy ? 'Approving…' : 'Approve'}

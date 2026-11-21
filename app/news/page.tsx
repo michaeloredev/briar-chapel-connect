@@ -47,7 +47,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
   const chip = (active: boolean) =>
     `inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
       active
-        ? 'bg-blue-600 text-white'
+        ? 'bg-brand-600 text-white'
         : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700'
     }`;
 

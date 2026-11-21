@@ -26,7 +26,7 @@ const ROLE_BADGE: Record<GroupRole, { label: string; className: string; icon: ty
   },
   admin: {
     label: 'Admin',
-    className: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200',
+    className: 'bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200',
     icon: ShieldCheck,
   },
   member: { label: 'Member', className: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200', icon: null },
@@ -101,7 +101,7 @@ export default function GroupMemberList({ groupId, members }: { groupId: string;
                         'rounded-full border px-3 py-1 text-xs font-semibold focus:outline-none focus:ring-2 disabled:opacity-60',
                         action === 'remove'
                           ? 'border-slate-300 text-slate-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700 focus:ring-red-500 dark:border-slate-600 dark:text-slate-200 dark:hover:border-red-800 dark:hover:bg-red-900/30 dark:hover:text-red-300'
-                          : 'border-slate-300 text-slate-700 hover:bg-slate-100 focus:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700',
+                          : 'border-slate-300 text-slate-700 hover:bg-slate-100 focus:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700',
                       ].join(' ')}
                     >
                       {action === 'remove' ? 'Remove' : 'Make owner'}
@@ -112,7 +112,7 @@ export default function GroupMemberList({ groupId, members }: { groupId: string;
                       type="button"
                       onClick={() => quick(m, action)}
                       disabled={busy !== null}
-                      className="rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+                      className="rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                       {busy === `${m.userId}:${action}` ? 'Saving…' : ACTION_LABEL[action]}
                     </button>

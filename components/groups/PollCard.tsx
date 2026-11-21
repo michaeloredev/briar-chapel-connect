@@ -106,9 +106,9 @@ export default function PollCard({ poll, canParticipate }: { poll: PollView; can
                 className={[
                   'relative w-full overflow-hidden rounded-xl border px-4 py-3 text-left transition-colors disabled:cursor-default',
                   o.votedByMe
-                    ? 'border-blue-500 dark:border-blue-400'
+                    ? 'border-brand-500 dark:border-brand-400'
                     : 'border-slate-200 dark:border-slate-700',
-                  canVote ? 'hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500' : '',
+                  canVote ? 'hover:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500' : '',
                 ].join(' ')}
               >
                 {/* Result bar, scaled to the leading option so close races stay readable. */}
@@ -116,7 +116,7 @@ export default function PollCard({ poll, canParticipate }: { poll: PollView; can
                   aria-hidden
                   className={[
                     'absolute inset-y-0 left-0',
-                    o.votedByMe ? 'bg-blue-100 dark:bg-blue-900/50' : 'bg-slate-100 dark:bg-slate-700/60',
+                    o.votedByMe ? 'bg-brand-100 dark:bg-brand-900/50' : 'bg-slate-100 dark:bg-slate-700/60',
                   ].join(' ')}
                   style={{ width: `${(o.voters.length / maxVotes) * 100}%` }}
                 />
@@ -127,7 +127,7 @@ export default function PollCard({ poll, canParticipate }: { poll: PollView; can
                         'flex h-5 w-5 shrink-0 items-center justify-center border',
                         poll.allowMultiple ? 'rounded' : 'rounded-full',
                         o.votedByMe
-                          ? 'border-blue-600 bg-blue-600 text-white dark:border-blue-400 dark:bg-blue-500'
+                          ? 'border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-500'
                           : 'border-slate-300 dark:border-slate-500',
                       ].join(' ')}
                       aria-hidden
@@ -162,12 +162,12 @@ export default function PollCard({ poll, canParticipate }: { poll: PollView; can
             onChange={(e) => setNewOption(e.target.value)}
             maxLength={POLL_LIMITS.option}
             placeholder="Add an option…"
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
           <button
             type="submit"
             disabled={busy || !newOption.trim()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Plus className="h-4 w-4" aria-hidden />
             Add
@@ -192,7 +192,7 @@ export default function PollCard({ poll, canParticipate }: { poll: PollView; can
                   ),
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <Lock className="h-4 w-4" aria-hidden />
               Close poll

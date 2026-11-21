@@ -140,7 +140,7 @@ export default async function ServicesSearchPage(props: SearchPageProps) {
             <ul className="mt-3 grid gap-3">
               {topicHits.map((hit, i) => (
                 <li key={`${hit.href}-${i}`} className="rounded-lg border border-slate-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-800">
-                  <Link href={hit.href} className="text-blue-600 hover:underline dark:text-blue-400">
+                  <Link href={hit.href} className="text-brand-600 hover:underline dark:text-brand-400">
                     {hit.title}
                   </Link>
                   <div className="mt-1 text-xs text-slate-500">{hit.section}</div>

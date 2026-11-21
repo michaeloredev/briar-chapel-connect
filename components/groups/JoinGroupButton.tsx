@@ -48,7 +48,7 @@ export default function JoinGroupButton({ groupId, isMember = false, className =
           'inline-flex items-center rounded-full px-4 py-1.5 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 disabled:opacity-60',
           isMember
             ? 'border border-slate-300 text-slate-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700 focus:ring-red-500 dark:border-slate-600 dark:text-slate-200 dark:hover:border-red-800 dark:hover:bg-red-900/30 dark:hover:text-red-300'
-            : 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
+            : 'bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500',
         ].join(' ')}
         disabled={joining}
       >

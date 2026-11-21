@@ -83,7 +83,7 @@ export default function RequestToJoinButton({ groupId, groupTitle, pendingMessag
             type="button"
             onClick={withdraw}
             disabled={busy}
-            className="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             {busy ? 'Withdrawing…' : 'Withdraw'}
           </button>
@@ -101,7 +101,7 @@ export default function RequestToJoinButton({ groupId, groupTitle, pendingMessag
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
       >
         <Lock className="h-4 w-4" aria-hidden />
         Request to join
@@ -119,7 +119,7 @@ export default function RequestToJoinButton({ groupId, groupTitle, pendingMessag
                 type="button"
                 onClick={() => !busy && setOpen(false)}
                 aria-label="Close"
-                className="rounded-md p-1 text-slate-500 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-400 dark:hover:text-slate-200"
+                className="rounded-md p-1 text-slate-500 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -142,7 +142,7 @@ export default function RequestToJoinButton({ groupId, groupTitle, pendingMessag
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Who you are, where in Briar Chapel you live, and why you'd like to join."
                   aria-describedby="join-request-count"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
                 <p id="join-request-count" className="mt-1 text-right text-xs text-slate-500 dark:text-slate-400">
                   {remaining} characters left
@@ -161,7 +161,7 @@ export default function RequestToJoinButton({ groupId, groupTitle, pendingMessag
                 <button
                   type="submit"
                   disabled={busy || !message.trim()}
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                  className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                 >
                   {busy ? 'Sending…' : 'Send request'}
                 </button>

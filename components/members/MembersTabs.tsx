@@ -23,7 +23,7 @@ export default function MembersTabs() {
             aria-current={active ? 'page' : undefined}
             className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
               active
-                ? 'border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300'
+                ? 'border-brand-600 text-brand-700 dark:border-brand-400 dark:text-brand-300'
                 : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
