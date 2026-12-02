@@ -1,15 +1,78 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/supabase/types';
 import { removeStorageObjects, storageObjectPath } from '@/lib/api/upload';
+import { SITE_TIME_ZONE } from '@/lib/utils/date';
 
 type Listing = Pick<Database['public']['Tables']['marketplace_items']['Row'], 'id' | 'user_id' | 'images'>;
 
-/** How long a listing stays up before the daily cleanup removes it. */
+/**
+ * How long a listing stays up before the daily cleanup removes it. Removal
+ * also waits until the seller has had WARNING_DAYS_BEFORE days' notice, so a
+ * listing that was warned late (at launch, or after the job was down) gets
+ * its full notice rather than vanishing.
+ */
 export const LISTING_LIFETIME_DAYS = 21;
+
+/** How many days' warning a seller gets before their listing is removed. */
+export const WARNING_DAYS_BEFORE = 3;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Listings created before this moment have expired. */
 export function listingCutoff(now: Date = new Date()): Date {
-  return new Date(now.getTime() - LISTING_LIFETIME_DAYS * 24 * 60 * 60 * 1000);
+  return new Date(now.getTime() - LISTING_LIFETIME_DAYS * DAY_MS);
+}
+
+/** Listings warned before this moment have had their full notice. */
+export function noticeCutoff(now: Date = new Date()): Date {
+  return new Date(now.getTime() - WARNING_DAYS_BEFORE * DAY_MS);
+}
+
+/** Listings created before this moment are due their expiry warning. */
+export function warningCutoff(now: Date = new Date()): Date {
+  return new Date(now.getTime() - (LISTING_LIFETIME_DAYS - WARNING_DAYS_BEFORE) * DAY_MS);
+}
+
+/**
+ * When a listing posted at `createdAt` and warned at `warnedAt` expires:
+ * LISTING_LIFETIME_DAYS after posting, or WARNING_DAYS_BEFORE after the
+ * warning, whichever is later.
+ */
+export function listingExpiresAt(createdAt: string, warnedAt: Date = new Date()): Date {
+  const byAge = new Date(createdAt).getTime() + LISTING_LIFETIME_DAYS * DAY_MS;
+  const byNotice = warnedAt.getTime() + WARNING_DAYS_BEFORE * DAY_MS;
+  return new Date(Math.max(byAge, byNotice));
+}
+
+/**
+ * The warning email for one listing. It gives the day the listing expires, in
+ * Briar Chapel time; the removal itself happens at the next daily run after
+ * that, so the email says "expires" rather than promising an exact moment.
+ */
+export function expiryWarningEmail(listing: { title: string; createdAt: string; url: string; warnedAt?: Date }): {
+  subject: string;
+  text: string;
+} {
+  const expiresOn = listingExpiresAt(listing.createdAt, listing.warnedAt).toLocaleDateString('en-US', {
+    timeZone: SITE_TIME_ZONE,
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  });
+  return {
+    subject: `Your listing "${listing.title}" expires on ${expiresOn}`,
+    text: [
+      'Hi neighbor,',
+      '',
+      `Marketplace listings come down ${LISTING_LIFETIME_DAYS} days after they're posted, so your listing "${listing.title}" expires on ${expiresOn}. It will be removed then, along with its photos and comments.`,
+      '',
+      `View it here: ${listing.url}`,
+      '',
+      "If it's sold, you're all set and don't need to do anything. If it's still available, you're welcome to post it again after it's removed.",
+      '',
+      '-- Briar Chapel Connect',
+    ].join('\n'),
+  };
 }
 
 /**

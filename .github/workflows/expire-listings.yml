@@ -1,7 +1,8 @@
 name: Expire marketplace listings
 
 # Once a day, ask the live site to delete marketplace listings older than 21
-# days (with their comments and photos). The work happens in the app, at
+# days (with their comments and photos) and to email sellers 3 days before
+# theirs comes down. The work happens in the app, at
 # /api/cron/expire-listings, because only the app can delete photos from R2.
 #
 # Needs two repository secrets (Settings -> Secrets and variables -> Actions):

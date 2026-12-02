@@ -75,9 +75,11 @@ export type Database = {
           status: 'available' | 'pending' | 'sold';
           images: string[];
           contact: string | null;
+          /** When the expiry warning email went to the seller; set by the cron job. */
+          expiry_warned_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['marketplace_items']['Row'], 'id' | 'created_at' | 'updated_at'>;
-        Update: Partial<Database['public']['Tables']['marketplace_items']['Insert']>;
+        Insert: Omit<Database['public']['Tables']['marketplace_items']['Row'], 'id' | 'created_at' | 'updated_at' | 'expiry_warned_at'>;
+        Update: Partial<Database['public']['Tables']['marketplace_items']['Insert']> & { expiry_warned_at?: string | null };
         Relationships: [];
       };
       news_posts: {

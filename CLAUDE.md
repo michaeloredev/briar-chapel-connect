@@ -69,7 +69,7 @@ Images are stored in **Cloudflare R2**, not Supabase Storage. Every upload route
 
 ### Scheduled jobs
 
-Listings expire 21 days after posting (`LISTING_LIFETIME_DAYS`). `.github/workflows/expire-listings.yml` calls `POST /api/cron/expire-listings` daily; it needs the `SITE_URL` and `CRON_SECRET` repository secrets and skips itself until both exist. `/api/cron/*` is public in `middleware.ts` because no user is signed in, so each route must check `isAuthorizedCron()` (`lib/api/cron.ts`) first; with `CRON_SECRET` unset it refuses everything. Jobs run in the app, not as `pg_cron` SQL, because only the app can delete photos from R2.
+Listings expire 21 days after posting (`LISTING_LIFETIME_DAYS`), and the seller is emailed 3 days before (`WARNING_DAYS_BEFORE`), recorded in `marketplace_items.expiry_warned_at`. Removal requires both the age and a warning at least 3 days old, so a listing warned late (at launch, or after the job was down) still gets its full notice. `.github/workflows/expire-listings.yml` calls `POST /api/cron/expire-listings` daily; it needs the `SITE_URL` and `CRON_SECRET` repository secrets and skips itself until both exist. `/api/cron/*` is public in `middleware.ts` because no user is signed in, so each route must check `isAuthorizedCron()` (`lib/api/cron.ts`) first; with `CRON_SECRET` unset it refuses everything. Jobs run in the app, not as `pg_cron` SQL, because only the app can delete photos from R2.
 
 ### Dates
 
