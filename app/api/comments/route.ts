@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import type { Database } from '@/lib/supabase/types';
 import { requireAuthSupabase } from '@/lib/supabase/auth';
 import { createClient } from '@/lib/supabase/server';
@@ -12,6 +12,7 @@ import { groupAccess, isGroupMember, loadGroupPrivacy } from '@/lib/api/group-me
 import { auth } from '@clerk/nextjs/server';
 import { findProfaneField, profanityMessage } from '@/lib/moderation/profanity';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
+import { notifySellerOfComment } from '@/lib/api/marketplace-notify';
 
 type PostBody = {
   entity_type?: string;
@@ -155,6 +156,14 @@ export async function POST(req: Request) {
       console.error('[Comments][POST] insert error:', error.message);
       return apiError(error, 'Failed to create comment');
     }
+
+    // Tell the seller about a comment on their listing. after() sends it once
+    // the response is out, so the commenter never waits on email.
+    if (entity_type === 'marketplace_item') {
+      const origin = new URL(req.url).origin;
+      after(() => notifySellerOfComment({ listingId: entity_id, commenterId: userId, content, origin }));
+    }
+
     return NextResponse.json(data, { status: 201 });
   } catch (err) {
     return apiError(err, 'Failed to create comment');
