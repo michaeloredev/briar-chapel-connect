@@ -53,7 +53,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
 
   return (
     <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <PageHeader title="News" description="What neighbors are talking about. Only signed-in members can see this page." />
 
         <NewsComposer />

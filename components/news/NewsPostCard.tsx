@@ -44,7 +44,8 @@ export default function NewsPostCard({ post, canDelete, canPin, linkToPost = tru
         ) : null}
       </header>
 
-      <p className="mt-3 whitespace-pre-wrap text-slate-800 dark:text-slate-200">{post.content}</p>
+      {/* Text keeps a readable line length on the full-width tile. */}
+      <p className="mt-3 max-w-3xl whitespace-pre-wrap text-slate-800 dark:text-slate-200">{post.content}</p>
 
       <PhotoGallery
         images={post.images}
