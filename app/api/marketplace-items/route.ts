@@ -3,7 +3,8 @@ import type { Database } from '@/lib/supabase/types';
 import { requireAuthSupabase } from '@/lib/supabase/auth';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { apiError, apiBadRequest } from '@/lib/api/response';
-import { ownImageUrls, removeStorageObjects, storageObjectPath } from '@/lib/api/upload';
+import { ownImageUrls } from '@/lib/api/upload';
+import { cleanUpAfterListings } from '@/lib/api/marketplace-cleanup';
 import { isMarketplaceCategory } from '@/lib/data/marketplace-categories';
 import { findProfaneField, profanityMessage } from '@/lib/moderation/profanity';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
@@ -98,35 +99,6 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: 'Item not found or not owned by user' }, { status: 404 });
     }
 
-    const listingImagePaths = (item.images ?? [])
-      .map((ref) => storageObjectPath(String(ref), 'marketplace-images'))
-      .filter((path): path is string => Boolean(path && path.startsWith(`${userId}/`)));
-
-    const admin = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
-      ? createAdminClient()
-      : null;
-
-    let commentImagePaths: string[] = [];
-    if (admin) {
-      type CommentRow = Database['public']['Tables']['comments']['Row'];
-      const { data: comments, error: commentsFetchError } = await admin
-        .from('comments')
-        .select('images')
-        .eq('entity_type', 'marketplace_item')
-        .eq('entity_id', id)
-        .returns<Pick<CommentRow, 'images'>[]>();
-
-      if (commentsFetchError) {
-        console.error('[MarketplaceItems][DELETE] comments fetch error:', commentsFetchError.message);
-      } else {
-        commentImagePaths = (comments ?? []).flatMap((comment) =>
-          (comment.images ?? [])
-            .map((ref) => storageObjectPath(String(ref), 'comment-images'))
-            .filter((path): path is string => Boolean(path)),
-        );
-      }
-    }
-
     const { data: deleted, error } = await supabase
       .from('marketplace_items')
       .delete()
@@ -142,20 +114,11 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: 'Item not found or not owned by user' }, { status: 404 });
     }
 
-    if (admin) {
-      const { error: commentsDeleteError } = await admin
-        .from('comments')
-        .delete()
-        .eq('entity_type', 'marketplace_item')
-        .eq('entity_id', id);
-
-      if (commentsDeleteError) {
-        console.error('[MarketplaceItems][DELETE] comments delete error:', commentsDeleteError.message);
-      }
+    // Comments and photos go with it. Skipped without the service-role key
+    // (local setups), which leaves them behind rather than failing.
+    if (process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
+      await cleanUpAfterListings(createAdminClient(), [item]);
     }
-
-    await removeStorageObjects('marketplace-images', listingImagePaths);
-    await removeStorageObjects('comment-images', commentImagePaths);
 
     return new NextResponse(null, { status: 204 });
   } catch (err) {
