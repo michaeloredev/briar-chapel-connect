@@ -4,6 +4,8 @@ import { ChevronRight } from 'lucide-react';
 import { serviceSections } from '@/lib/data/services';
 import { PageHeader } from '@/components/common/PageHeader';
 import { providerCounts, sectionCount } from '@/lib/api/service-counts';
+import { auth } from '@clerk/nextjs/server';
+import RecommendProviderDialog from '@/components/services/RecommendProviderDialog';
 
 export const metadata: Metadata = {
   title: 'Services • Briar Chapel Connect',
@@ -16,11 +18,15 @@ export const metadata: Metadata = {
  * every row goes straight to that service's providers.
  */
 export default async function ServicesPage() {
-  const counts = await providerCounts();
+  const [counts, { userId }] = await Promise.all([providerCounts(), auth()]);
 
   return (
     <>
-      <PageHeader title="Local Services" description="Discover trusted providers in your neighborhood." />
+      <PageHeader
+        title="Local Services"
+        description="Discover trusted providers in your neighborhood."
+        actions={<RecommendProviderDialog signedIn={Boolean(userId)} />}
+      />
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {serviceSections.map((section) => {
