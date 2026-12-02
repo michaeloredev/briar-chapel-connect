@@ -15,6 +15,8 @@ const isPublicRoute = createRouteMatcher([
   // exactly who needs it.
   '/support',
   '/api/support',
+  // Scheduled jobs: no signed-in user, so each checks CRON_SECRET itself.
+  '/api/cron/(.*)',
 ]);
 
 export default clerkMiddleware(async (auth, request) => {
