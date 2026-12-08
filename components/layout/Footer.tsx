@@ -13,6 +13,14 @@ export function Footer() {
         <div className="flex flex-col gap-1">
           <span className="font-bold text-slate-900 dark:text-white">Briar Chapel Connect</span>
           <span className="text-sm text-slate-600 dark:text-slate-400">© 2026 · Made by neighbors, for neighbors.</span>
+          <nav aria-label="Legal" className="flex gap-4 text-sm">
+            <Link href="/privacy" className="text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms" className="text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-white">
+              Terms
+            </Link>
+          </nav>
         </div>
         <div className="flex items-center gap-6">
           <Link
