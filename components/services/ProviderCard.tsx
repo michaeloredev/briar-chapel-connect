@@ -10,6 +10,7 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import { useRouter } from 'next/navigation';
 import { SignInButton, useAuth } from '@clerk/nextjs';
 import { errorMessage } from '@/lib/utils/errors';
+import { useRole } from '@/components/auth/RoleProvider';
 
 /** Routes answer with `{ error }` JSON; surface that rather than the raw body. */
 async function readFailedResponse(res: Response, fallback: string): Promise<string> {
@@ -64,7 +65,11 @@ export function ProviderCard({
   phone,
 }: ProviderCardProps) {
   const router = useRouter();
-  const { isSignedIn, isLoaded } = useAuth();
+  const { isSignedIn, isLoaded, userId: viewerId } = useAuth();
+  // Admins moderate every review; anyone else only their own. This only
+  // shows the button -- DELETE /api/service-reviews enforces the same rule.
+  const { hasRole: viewerHasRole } = useRole();
+  const isReviewModerator = viewerHasRole('admin');
   const [confirmingDelete, setConfirmingDelete] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const [loadingRecord, setLoadingRecord] = React.useState(false);
@@ -89,6 +94,7 @@ export function ProviderCard({
   const [loadingReviews, setLoadingReviews] = React.useState(false);
   const [reviewsError, setReviewsError] = React.useState<string | null>(null);
   const [reviewsExpanded, setReviewsExpanded] = React.useState(false);
+  const [reviewToDelete, setReviewToDelete] = React.useState<ReviewRow | null>(null);
 
   React.useEffect(() => {
     setDisplayRating(rating);
@@ -105,6 +111,16 @@ export function ProviderCard({
     } else {
       window.location.reload();
     }
+  }
+
+  async function deleteReview(review: ReviewRow) {
+    const res = await fetch(`/api/service-reviews?id=${encodeURIComponent(review.id)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) throw new Error(await readFailedResponse(res, 'Failed to delete review'));
+    setReviews((prev) => (prev === null ? null : prev.filter((r) => r.id !== review.id)));
+    // The card's average and count come from the server render.
+    router.refresh();
   }
 
   async function openDetails() {
@@ -406,6 +422,17 @@ export function ProviderCard({
                                   <div className="flex items-center gap-2">
                                     <span className="text-[12px] text-slate-600 dark:text-slate-300">{r.author_name || 'Anonymous'}</span>
                                     <span className="text-[11px] text-slate-500">{new Date(r.created_at).toLocaleDateString()}</span>
+                                    {isReviewModerator || (viewerId && r.user_id === viewerId) ? (
+                                      <button
+                                        type="button"
+                                        onClick={() => setReviewToDelete(r)}
+                                        className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                                        title="Delete review"
+                                        aria-label="Delete review"
+                                      >
+                                        <Trash2 className="h-3.5 w-3.5" aria-hidden />
+                                      </button>
+                                    ) : null}
                                   </div>
                                 </div>
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
@@ -549,6 +576,28 @@ export function ProviderCard({
         </div>
       </div>
     ) : null}
+    <ConfirmDialog
+      open={reviewToDelete !== null}
+      title="Delete this review?"
+      description={
+        <p>
+          {reviewToDelete && reviewToDelete.user_id === viewerId ? (
+            'Your review'
+          ) : (
+            <>
+              The review by{' '}
+              <span className="font-medium text-slate-900 dark:text-white">
+                {reviewToDelete?.author_name || 'Anonymous'}
+              </span>
+            </>
+          )}{' '}
+          of {name}, including its star rating, will be permanently deleted.
+        </p>
+      }
+      confirmLabel="Delete review"
+      onConfirm={() => (reviewToDelete ? deleteReview(reviewToDelete) : undefined)}
+      onClose={() => setReviewToDelete(null)}
+    />
     {deletable ? (
       <ConfirmDialog
         open={confirmingDelete}

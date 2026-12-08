@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/lib/supabase/types';
 import MarketplaceImageCarousel from '@/components/marketplace/MarketplaceImageCarousel';
 import { auth } from '@clerk/nextjs/server';
+import { getUserRole, hasRole } from '@/lib/auth/roles';
 import DeleteMarketplaceItemButton from '@/components/marketplace/DeleteMarketplaceItemButton';
 import CommentThread from '@/components/forum/CommentThread';
 import SetBreadcrumbTitle from '@/components/common/SetBreadcrumbTitle';
@@ -31,6 +32,9 @@ export default async function MarketplaceDetailPage({ params }: PageProps) {
 
   const { userId: viewerId } = await auth();
   const isOwner = Boolean(viewerId && viewerId === item.user_id);
+  // Admins can take down anyone's listing. This only shows the button;
+  // DELETE /api/marketplace-items checks the role again.
+  const isModerator = !isOwner && viewerId ? hasRole(await getUserRole(viewerId), 'admin') : false;
 
   const created = new Date(item.created_at);
   const dateText = isNaN(created.getTime()) ? '' : created.toLocaleString();
@@ -82,7 +86,9 @@ export default async function MarketplaceDetailPage({ params }: PageProps) {
             {item.description ? (
               <p className="mt-4 text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{item.description}</p>
             ) : null}
-            {isOwner ? <DeleteMarketplaceItemButton id={item.id} title={item.title} /> : null}
+            {isOwner || isModerator ? (
+              <DeleteMarketplaceItemButton id={item.id} title={item.title} moderating={isModerator} />
+            ) : null}
           </div>
         </div>
         <div className="mt-10">

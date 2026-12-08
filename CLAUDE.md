@@ -43,6 +43,8 @@ Next.js 15 App Router, React 19, Tailwind 4. Auth is **Clerk**; data and file st
 
 `lib/auth/roles.ts` defines a `superadmin > admin > client` hierarchy stored in `user_roles`; a user with no row is `client`. Server-side enforcement is `requireRole(userId, 'admin')`, which throws `Forbidden`. The client mirror is `RoleProvider` (mounted in `app/layout.tsx`, fetches `/api/me/role`) with `<RoleGate minimum="...">` for conditional UI. **`RoleGate` only hides UI** — it is not a security boundary, so every gated action needs the matching `requireRole()` on the server.
 
+**Moderation:** an admin can delete any member's comment, marketplace listing or service review, as well as news posts, events and groups. User content routes share one shape: the author deletes through `requireAuthSupabase()` filtered to their own `user_id`, and only a caller who passes `hasRole(…, 'admin')` is switched to the service-role client (see the `DELETE` in `app/api/service-reviews/route.ts`, pinned by `lib/api/moderation-delete.test.ts`). The owner-only RLS delete policies stay as they are.
+
 ### API route conventions
 
 Routes are thin handlers under `app/api/*/route.ts` wrapped in try/catch, returning through `lib/api/response.ts`. `apiError()` maps a thrown `Error('Unauthorized')` → 401 and `Error('Forbidden')` → 403, so route code throws rather than hand-building those responses, and leaks `debug` detail only outside production. `apiBadRequest()` is the 400. Supabase errors are logged as `[Resource][METHOD] …` before being returned.
