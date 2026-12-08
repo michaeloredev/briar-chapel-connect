@@ -26,7 +26,7 @@ The provider directory has no seed script: its data is the `provider_catalog` mi
 
 ## Architecture
 
-Next.js 15 App Router, React 19, Tailwind 4. Auth is **Clerk**; data and file storage are **Supabase**. The two are bridged by a Clerk JWT template named `supabase` whose JWKS endpoint is registered with Supabase — so Postgres RLS policies authorize against the Clerk user ID via `auth.jwt() ->> 'sub'`, and every `user_id` column is a Clerk ID stored as `TEXT`, never a Supabase auth UUID.
+Next.js 15 App Router, React 19, Tailwind 4. Auth is **Clerk**; data and file storage are **Supabase**. The two are bridged by Supabase **third-party auth**: the app passes Clerk's ordinary session token (`getToken()`, no JWT template), Supabase verifies it against the Clerk domain registered under Authentication → Third-party auth, and Clerk's Supabase integration (Clerk dashboard → Integrations, enabled per instance) adds the `role: authenticated` claim that makes PostgREST treat the request as signed in. So Postgres RLS policies authorize against the Clerk user ID via `auth.jwt() ->> 'sub'`, and every `user_id` column is a Clerk ID stored as `TEXT`, never a Supabase auth UUID.
 
 ### Four Supabase clients — picking the wrong one is the main hazard
 
