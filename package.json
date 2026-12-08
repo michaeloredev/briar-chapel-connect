@@ -23,10 +23,10 @@
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.76.1",
     "lucide-react": "^0.546.0",
-    "next": "15.5.6",
+    "next": "15.5.29",
     "obscenity": "^0.4.6",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
     "react-easy-crop": "^5.5.7",
     "resend": "^6.37.0"
   },
@@ -37,10 +37,15 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^15.5.6",
+    "eslint-config-next": "^15.5.29",
     "supabase": "^2.117.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.33"
+    }
   }
 }
