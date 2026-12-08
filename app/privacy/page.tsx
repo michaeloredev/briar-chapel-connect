@@ -144,8 +144,10 @@ export default function PrivacyPage() {
 
       <LegalSection title="Children">
         <p>
-          The site is meant for adults. You must be 18 or older to create an account, and we do
-          not knowingly collect information from children.
+          You must be 13 or older to create an account, and members under 18 need a parent or
+          guardian&apos;s permission. We do not knowingly collect information from children under
+          13; if you believe a child under 13 has signed up, tell us through{' '}
+          <LegalLink href="/support">Support</LegalLink> and we will delete the account.
         </p>
       </LegalSection>
 

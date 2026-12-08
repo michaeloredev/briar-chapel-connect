@@ -23,7 +23,10 @@ export default function TermsPage() {
     >
       <LegalSection title="Your account">
         <ul>
-          <li>You must be 18 or older to create an account.</li>
+          <li>
+            You must be 13 or older to create an account. If you are under 18, you need a parent or
+            guardian&apos;s permission, and they should be part of any sale or meetup.
+          </li>
           <li>Use your real name or a name your neighbors would recognize, and keep one account per person.</li>
           <li>You are responsible for what happens under your account, so keep your sign-in secure.</li>
         </ul>
