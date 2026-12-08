@@ -15,6 +15,10 @@ const isPublicRoute = createRouteMatcher([
   // exactly who needs it.
   '/support',
   '/api/support',
+  // Legal pages: Google's sign-in screen links to them, and they must be
+  // readable before anyone has an account.
+  '/privacy',
+  '/terms',
   // Scheduled jobs: no signed-in user, so each checks CRON_SECRET itself.
   '/api/cron/(.*)',
 ]);
