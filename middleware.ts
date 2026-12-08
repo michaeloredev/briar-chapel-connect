@@ -1,24 +1,19 @@
 import { NextResponse } from 'next/server';
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-// Define public routes that don't require authentication
-const isPublicRoute = createRouteMatcher([
-  '/',
-  '/sign-in(.*)',
-  '/sign-up(.*)',
+// Pages are public unless listed here. Every other page either shows public
+// content or does its own check, so a signed-out visitor on a mistyped URL
+// gets the 404 page rather than a sign-in screen for a page that does not
+// exist. A new members-only section must be added here AND check auth on the
+// server itself (as app/news/page.tsx and app/members/layout.tsx do).
+const isMembersOnlyPage = createRouteMatcher(['/news(.*)', '/members(.*)']);
+
+// API routes are the reverse: signed-in only unless listed here.
+const isPublicApi = createRouteMatcher([
   '/api/webhook(.*)',
-  '/services(.*)',
-  '/marketplace(.*)',
-  '/events(.*)',
-  '/groups(.*)',
   // Support stays reachable signed out: a neighbor who can't sign in is
   // exactly who needs it.
-  '/support',
   '/api/support',
-  // Legal pages: Google's sign-in screen links to them, and they must be
-  // readable before anyone has an account.
-  '/privacy',
-  '/terms',
   // Scheduled jobs: no signed-in user, so each checks CRON_SECRET itself.
   '/api/cron/(.*)',
 ]);
@@ -26,23 +21,22 @@ const isPublicRoute = createRouteMatcher([
 export default clerkMiddleware(async (auth, request) => {
   const pathname = request.nextUrl.pathname;
 
-  // Allow unauthenticated reads on certain API routes
-  if (request.method === 'GET' && (pathname === '/api/comments' || pathname === '/api/me/role')) {
-    return;
-  }
-  if (!isPublicRoute(request)) {
-    // auth.protect() rewrites to a 404 for signed-out visitors, which is wrong
-    // in both directions: a page request lands on a dead end with no way to
-    // sign in, and an API call gets an HTML error page where its caller is
-    // parsing JSON. Handle each explicitly instead.
-    if (pathname.startsWith('/api/')) {
-      const { userId } = await auth();
-      if (!userId) {
-        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-      }
+  if (pathname.startsWith('/api/') || pathname.startsWith('/trpc/')) {
+    // Allow unauthenticated reads on certain API routes
+    if (request.method === 'GET' && (pathname === '/api/comments' || pathname === '/api/me/role')) {
       return;
     }
+    if (isPublicApi(request)) return;
+    // auth.protect() would rewrite to an HTML 404, but the caller is parsing
+    // JSON, so answer with a JSON 401 instead.
+    const { userId } = await auth();
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    return;
+  }
 
+  if (isMembersOnlyPage(request)) {
     // protect() redirects to unauthenticatedUrl as given, so carry the page
     // they asked for in redirect_url; <SignIn> sends them back there after.
     const signInUrl = new URL('/sign-in', request.url);
