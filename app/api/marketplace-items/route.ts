@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { Database } from '@/lib/supabase/types';
 import { requireAuthSupabase } from '@/lib/supabase/auth';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { getUserRole, hasRole } from '@/lib/auth/roles';
 import { apiError, apiBadRequest } from '@/lib/api/response';
 import { ownImageUrls } from '@/lib/api/upload';
 import { cleanUpAfterListings } from '@/lib/api/marketplace-cleanup';
@@ -83,35 +84,49 @@ export async function DELETE(req: Request) {
     if (!id) return apiBadRequest('Missing id');
 
     const { supabase, userId } = await requireAuthSupabase();
+    // Sellers delete their own listing; admins can remove anyone's. The
+    // owner-only RLS policy stops the latter, so moderation goes through the
+    // service-role client, and only after the role check.
+    const isModerator = hasRole(await getUserRole(userId), 'admin');
+    const notFound = isModerator ? 'Item not found' : 'Item not found or not owned by user';
+
     type Row = Database['public']['Tables']['marketplace_items']['Row'];
-    const { data: item, error: fetchError } = await supabase
-      .from('marketplace_items')
-      .select('id, user_id, images')
-      .eq('id', id)
-      .eq('user_id', userId)
-      .maybeSingle<Pick<Row, 'id' | 'user_id' | 'images'>>();
+    type Target = Pick<Row, 'id' | 'user_id' | 'images'>;
+    const { data: item, error: fetchError } = isModerator
+      ? await createAdminClient()
+          .from('marketplace_items')
+          .select('id, user_id, images')
+          .eq('id', id)
+          .maybeSingle<Target>()
+      : await supabase
+          .from('marketplace_items')
+          .select('id, user_id, images')
+          .eq('id', id)
+          .eq('user_id', userId)
+          .maybeSingle<Target>();
 
     if (fetchError) {
+      if (fetchError.code === '22P02') return apiBadRequest('invalid id');
       console.error('[MarketplaceItems][DELETE] fetch error:', fetchError.message);
       return apiError(fetchError, 'Failed to delete item');
     }
-    if (!item) {
-      return NextResponse.json({ error: 'Item not found or not owned by user' }, { status: 404 });
-    }
+    if (!item) return NextResponse.json({ error: notFound }, { status: 404 });
 
-    const { data: deleted, error } = await supabase
-      .from('marketplace_items')
-      .delete()
-      .eq('id', id)
-      .eq('user_id', userId)
-      .select('id');
+    const { data: deleted, error } = isModerator
+      ? await createAdminClient().from('marketplace_items').delete().eq('id', id).select('id')
+      : await supabase
+          .from('marketplace_items')
+          .delete()
+          .eq('id', id)
+          .eq('user_id', userId)
+          .select('id');
 
     if (error) {
       console.error('[MarketplaceItems][DELETE] error:', error.message);
       return apiError(error, 'Failed to delete item');
     }
     if (!deleted || deleted.length === 0) {
-      return NextResponse.json({ error: 'Item not found or not owned by user' }, { status: 404 });
+      return NextResponse.json({ error: notFound }, { status: 404 });
     }
 
     // Comments and photos go with it. Skipped without the service-role key

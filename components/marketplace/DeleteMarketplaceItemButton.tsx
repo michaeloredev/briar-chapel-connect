@@ -5,7 +5,19 @@ import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 
-export default function DeleteMarketplaceItemButton({ id, title }: { id: string; title: string }) {
+export interface DeleteMarketplaceItemButtonProps {
+  id: string;
+  title: string;
+  /** An admin removing someone else's listing, rather than the seller. */
+  moderating?: boolean;
+}
+
+export default function DeleteMarketplaceItemButton({
+  id,
+  title,
+  moderating = false,
+}: DeleteMarketplaceItemButtonProps) {
+  const verb = moderating ? 'Remove' : 'Delete';
   const router = useRouter();
   const [confirming, setConfirming] = React.useState(false);
 
@@ -29,18 +41,19 @@ export default function DeleteMarketplaceItemButton({ id, title }: { id: string;
         className="inline-flex items-center gap-2 rounded-md border border-red-200 text-red-700 hover:bg-red-50 dark:border-red-900/40 dark:text-red-300 dark:hover:bg-red-900/20 px-3 py-2 text-sm font-medium"
       >
         <Trash2 className="w-4 h-4" aria-hidden />
-        Delete listing
+        {verb} listing
       </button>
       <ConfirmDialog
         open={confirming}
-        title="Delete this listing?"
+        title={`${verb} this listing?`}
         description={
           <p>
             <span className="font-medium text-slate-900 dark:text-white">{title}</span> will be
             permanently deleted, along with its photos and comments.
+            {moderating ? ' The seller is not notified.' : null}
           </p>
         }
-        confirmLabel="Delete listing"
+        confirmLabel={`${verb} listing`}
         onConfirm={onDelete}
         onClose={() => setConfirming(false)}
       />

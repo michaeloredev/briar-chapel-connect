@@ -5,6 +5,7 @@ import { apiError, apiBadRequest } from '@/lib/api/response';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { findProfaneField, profanityMessage } from '@/lib/moderation/profanity';
 import { authorNames } from '@/lib/api/user-names';
+import { getUserRole, hasRole } from '@/lib/auth/roles';
 
 type Payload = {
   service_id?: string;
@@ -80,5 +81,44 @@ export async function POST(req: Request) {
     return NextResponse.json(data, { status: 200 });
   } catch (err) {
     return apiError(err, 'Failed to submit review');
+  }
+}
+
+export async function DELETE(req: Request) {
+  try {
+    const url = new URL(req.url);
+    const id = url.searchParams.get('id')?.trim();
+    if (!id) return apiBadRequest('Missing id');
+
+    const { supabase, userId } = await requireAuthSupabase();
+    // Reviewers delete their own review; admins can remove anyone's. The
+    // owner-only RLS policy stops the latter, so moderation goes through the
+    // service-role client, and only after the role check.
+    const isModerator = hasRole(await getUserRole(userId), 'admin');
+
+    const { data: deleted, error } = isModerator
+      ? await createAdminClient().from('service_reviews').delete().eq('id', id).select('id')
+      : await supabase
+          .from('service_reviews')
+          .delete()
+          .eq('id', id)
+          .eq('user_id', userId)
+          .select('id');
+
+    if (error) {
+      if (error.code === '22P02') return apiBadRequest('invalid id');
+      console.error('[ServiceReviews][DELETE] error:', error.message);
+      return apiError(error, 'Failed to delete review');
+    }
+    if (!deleted || deleted.length === 0) {
+      return NextResponse.json(
+        { error: isModerator ? 'Review not found' : 'Review not found or not owned by user' },
+        { status: 404 },
+      );
+    }
+
+    return new NextResponse(null, { status: 204 });
+  } catch (err) {
+    return apiError(err, 'Failed to delete review');
   }
 }
