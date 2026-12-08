@@ -9,6 +9,7 @@ import BreadcrumbsBar from "@/components/common/BreadcrumbsBar";
 import BreadcrumbTitleProvider from "@/components/common/BreadcrumbTitleProvider";
 import RoleProvider from "@/components/auth/RoleProvider";
 import ThemeProvider from "@/components/theme/ThemeProvider";
+import { NO_FLASH_THEME_SCRIPT } from "@/components/theme/no-flash-theme-script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,11 +26,6 @@ export const metadata: Metadata = {
   description:
     "Find local services, buy and sell items, discover community events in Briar Chapel",
 };
-
-// Applies the stored theme before the browser paints, so a dark-mode visitor
-// never sees a white flash. Kept inline and dependency-free for that reason —
-// anything imported would run after hydration, far too late.
-const NO_FLASH_THEME_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);}catch(e){}})();`;
 
 export default function RootLayout({
   children,

@@ -32,6 +32,17 @@ function applyTheme(theme: Theme) {
   classes.toggle('light', theme === 'light');
 }
 
+/** The stored choice, else the OS preference: the inline script's rule. */
+function resolveTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light') return stored;
+  } catch {
+    // Blocked storage: fall back to the OS preference.
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
   // The server cannot know the visitor's theme, so render as light and correct
   // on mount. Nothing flashes: the inline script already set the class, and the
@@ -40,7 +51,12 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const [ready, setReady] = React.useState(false);
 
   React.useEffect(() => {
-    setThemeState(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    // Re-derive rather than read the class the inline script set: when a page
+    // fails on the server, React rebuilds the document in the browser and
+    // drops that class, which left error pages half light, half dark.
+    const resolved = resolveTheme();
+    applyTheme(resolved);
+    setThemeState(resolved);
     setReady(true);
   }, []);
 
