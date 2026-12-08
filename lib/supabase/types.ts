@@ -26,9 +26,11 @@ export type Database = {
           contact_phone: string | null;
           location: string | null;
           website: string | null;
-          status: 'active' | 'inactive';
+          status: 'active' | 'inactive' | 'pending';
           image_url: string | null;
           tags: string[];
+          /** Why a neighbor recommended them; reviewer-only, cleared on approval. */
+          recommendation_note: string | null;
         };
         Insert: {
           user_id: string;
@@ -40,9 +42,10 @@ export type Database = {
           contact_phone: string | null;
           location: string | null;
           website: string | null;
-          status: 'active' | 'inactive';
+          status: 'active' | 'inactive' | 'pending';
           image_url: string | null;
           tags?: string[]; // optional when inserting; defaults to empty array
+          recommendation_note?: string | null;
         };
         Update: Partial<Database['public']['Tables']['services']['Insert']>;
         Relationships: [];

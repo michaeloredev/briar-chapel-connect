@@ -8,6 +8,10 @@ import { getUserRole, hasRole } from '@/lib/auth/roles';
 import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/lib/supabase/types';
 import ServicesShell from '@/components/services/ServicesShell';
+import RecommendProviderDialog from '@/components/services/RecommendProviderDialog';
+import PendingProviders, { type PendingProvider } from '@/components/services/PendingProviders';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { authorNames } from '@/lib/api/user-names';
 
 export const metadata: Metadata = {
   title: 'Service • Briar Chapel Connect',
@@ -89,8 +93,47 @@ export default async function ServiceDetailListPage({ params }: PageProps) {
       };
     }) ?? [];
 
+  // Recommendations waiting for review: superadmins only, read through the
+  // service role because RLS shows no one a pending row.
+  let pending: PendingProvider[] = [];
+  if (canManageProviders) {
+    type PendingRow = Pick<
+      Database['public']['Tables']['services']['Row'],
+      'id' | 'title' | 'summary' | 'website' | 'contact_phone' | 'contact_email' | 'recommendation_note' | 'user_id' | 'created_at'
+    >;
+    const { data: pendingRows, error: pendingError } = await createAdminClient()
+      .from('services')
+      .select('id, title, summary, website, contact_phone, contact_email, recommendation_note, user_id, created_at')
+      .eq('category', `${category}/${service}`)
+      .eq('status', 'pending')
+      .order('created_at', { ascending: true })
+      .returns<PendingRow[]>();
+    if (pendingError) console.error('Failed to load pending providers:', pendingError.message);
+    const names = await authorNames((pendingRows ?? []).map((r) => r.user_id));
+    pending = (pendingRows ?? []).map((r) => ({
+      id: r.id,
+      name: r.title,
+      summary: r.summary,
+      website: r.website,
+      phone: r.contact_phone,
+      email: r.contact_email,
+      note: r.recommendation_note,
+      recommendedBy: names.get(r.user_id) ?? 'A neighbor',
+      recommendedAt: r.created_at,
+    }));
+  }
+
   return (
-    <ServicesShell header={<PageHeader title={item.title} description={item.description} />}>
+    <ServicesShell
+      header={
+        <PageHeader
+          title={item.title}
+          description={item.description}
+          actions={<RecommendProviderDialog signedIn={Boolean(userId)} sectionSlug={category} serviceSlug={service} />}
+        />
+      }
+    >
+      <PendingProviders providers={pending} />
       <ProviderList
         providers={providers}
         categorySlug={category}

@@ -153,6 +153,8 @@ export function ProviderCard({
 
   const showAdminColumns = Boolean(canManage && onEdit);
 
+  // No logo, no logo column: the text starts at the card's edge instead of
+  // beside an empty box, the same as the member view.
   const logoBlock = imageUrl ? (
     <img
       src={imageUrl}
@@ -161,12 +163,7 @@ export function ProviderCard({
       width={80}
       height={80}
     />
-  ) : (
-    <div
-      className="h-20 w-20 shrink-0 rounded-lg border border-dashed border-slate-200 bg-surface-muted dark:border-slate-600 dark:bg-slate-800/80"
-      aria-hidden
-    />
-  );
+  ) : null;
 
   const titleSummaryRating = (
     <>
@@ -223,8 +220,14 @@ export function ProviderCard({
       onClick={openDetails}
     >
       {showAdminColumns ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-start md:gap-x-4 md:gap-y-0">
-          <div className="flex md:block">{logoBlock}</div>
+        <div
+          className={`grid grid-cols-1 gap-4 md:items-start md:gap-x-4 md:gap-y-0 ${
+            logoBlock
+              ? 'md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]'
+              : 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]'
+          }`}
+        >
+          {logoBlock ? <div className="flex md:block">{logoBlock}</div> : null}
           <div className="min-w-0">
             {titleSummaryRating}
             {tagsBlock}
