@@ -45,6 +45,25 @@ export function listingExpiresAt(createdAt: string, warnedAt: Date = new Date())
 }
 
 /**
+ * "Ends today", "Ends tomorrow" or "Ends in N days" for a listing in its last
+ * WARNING_DAYS_BEFORE days, so buyers see it is about to go; null before that.
+ * Counts from the same expiry the job uses, treating a listing not yet warned
+ * as if warned now, which is when the next run would warn it.
+ */
+export function listingEndsLabel(
+  createdAt: string,
+  warnedAt: string | null,
+  now: Date = new Date(),
+): string | null {
+  const expires = listingExpiresAt(createdAt, warnedAt ? new Date(warnedAt) : now);
+  const daysLeft = Math.ceil((expires.getTime() - now.getTime()) / DAY_MS);
+  if (daysLeft > WARNING_DAYS_BEFORE) return null;
+  if (daysLeft <= 0) return 'Ends today';
+  if (daysLeft === 1) return 'Ends tomorrow';
+  return `Ends in ${daysLeft} days`;
+}
+
+/**
  * The warning email for one listing. It gives the day the listing expires, in
  * Briar Chapel time; the removal itself happens at the next daily run after
  * that, so the email says "expires" rather than promising an exact moment.

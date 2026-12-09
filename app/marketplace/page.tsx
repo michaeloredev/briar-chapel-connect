@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/lib/supabase/types';
 import { PageHeader } from '@/components/common/PageHeader';
 import { AddMarketplaceItemButton } from '@/components/marketplace/AddMarketplaceItem';
+import { LISTING_LIFETIME_DAYS, listingEndsLabel } from '@/lib/api/marketplace-cleanup';
 import MarketplaceItemCard from '@/components/marketplace/MarketplaceItemCard';
 import MarketplaceCategoryFilter from '@/components/marketplace/MarketplaceCategoryFilter';
 import { isMarketplaceCategory } from '@/lib/data/marketplace-categories';
@@ -66,7 +67,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <PageHeader
           title="Marketplace"
-          description="Buy and sell with neighbors."
+          description={`Buy, sell and give away with neighbors. Listings stay up for ${LISTING_LIFETIME_DAYS} days.`}
           actions={
             <>
               <SignedIn>
@@ -74,7 +75,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
               </SignedIn>
               <SignedOut>
                 <SignInButton mode="modal">
-                  <button className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <button className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100">
                     List an item
                   </button>
                 </SignInButton>
@@ -83,7 +84,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           }
         />
 
-        <div className="mb-6">
+        <div className="mb-8">
           <MarketplaceCategoryFilter
             q={q}
             category={categoryFilter}
@@ -93,32 +94,37 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           />
         </div>
 
-        <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {items?.length ? (
+          <p className="mb-4 text-[15px] text-slate-600 dark:text-slate-300">
+            {items.length === 1 ? '1 listing' : `${items.length} listings`}
+          </p>
+        ) : null}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
           {(items ?? []).map((item) => (
             <Link
               key={item.id}
               href={`/marketplace/${item.id}`}
-              className="block rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-slate-900"
             >
               <MarketplaceItemCard
-                id={item.id}
                 title={item.title}
                 price={item.price}
                 condition={item.condition}
                 location={item.location}
                 createdAt={item.created_at}
                 imageUrl={(item.images?.[0] as string | undefined) ?? undefined}
+                endsLabel={listingEndsLabel(item.created_at, item.expiry_warned_at)}
               />
             </Link>
           ))}
         </div>
 
         {!items?.length ? (
-          <div className="mt-6 rounded-xl border border-slate-200 dark:border-slate-700 p-8 bg-surface dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <p className="border-t border-slate-200 pt-6 text-lg text-slate-600 dark:border-slate-700 dark:text-slate-300">
             {q || categoryFilter || condition || min || max
-              ? 'No items match your filters.'
-              : 'No items listed yet.'}
-          </div>
+              ? 'Nothing matches those filters. Try another category or clear the search.'
+              : 'Nothing listed yet. Be the first to post something.'}
+          </p>
         ) : null}
       </div>
     </div>

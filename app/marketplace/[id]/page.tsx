@@ -8,9 +8,21 @@ import { getUserRole, hasRole } from '@/lib/auth/roles';
 import DeleteMarketplaceItemButton from '@/components/marketplace/DeleteMarketplaceItemButton';
 import CommentThread from '@/components/forum/CommentThread';
 import SetBreadcrumbTitle from '@/components/common/SetBreadcrumbTitle';
+import { ImageIcon } from 'lucide-react';
+import { listingEndsLabel } from '@/lib/api/marketplace-cleanup';
+import { formatPostTime } from '@/lib/utils/date';
+import { MARKETPLACE_CATEGORIES } from '@/lib/data/marketplace-categories';
 
 export const metadata: Metadata = {
   title: 'Marketplace Item • Briar Chapel Connect',
+};
+
+const CONDITION_LABELS: Record<string, string> = {
+  new: 'New',
+  like_new: 'Like new',
+  good: 'Good',
+  fair: 'Fair',
+  poor: 'Poor',
 };
 
 interface PageProps {
@@ -36,62 +48,81 @@ export default async function MarketplaceDetailPage({ params }: PageProps) {
   // DELETE /api/marketplace-items checks the role again.
   const isModerator = !isOwner && viewerId ? hasRole(await getUserRole(viewerId), 'admin') : false;
 
-  const created = new Date(item.created_at);
-  const dateText = isNaN(created.getTime()) ? '' : created.toLocaleString();
+  const endsLabel = listingEndsLabel(item.created_at, item.expiry_warned_at);
+  const price = Number(item.price || 0);
+  const condition = CONDITION_LABELS[item.condition] ?? item.condition;
+  const categoryLabel = MARKETPLACE_CATEGORIES.find((c) => c.value === item.category)?.label;
+  const term = 'text-slate-600 dark:text-slate-400';
+  const value = 'break-words text-slate-900 dark:text-white';
 
   return (
     <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <SetBreadcrumbTitle value={item.title} />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-surface dark:bg-slate-800 p-3">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+          <div>
             {Array.isArray(item.images) && item.images.length > 1 ? (
               <MarketplaceImageCarousel images={item.images} alt={item.title} />
+            ) : item.images?.[0] ? (
+              <img
+                src={item.images[0]}
+                alt={item.title}
+                className="aspect-square w-full rounded-2xl object-cover"
+                width={1024}
+                height={1024}
+              />
             ) : (
-              <div className="aspect-square bg-slate-100 dark:bg-slate-900 overflow-hidden rounded-xl">
-                {item.images?.[0] ? (
-                  <img
-                    src={item.images[0]}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                    width={1024}
-                    height={1024}
-                  />
-                ) : null}
+              <div className="flex aspect-square w-full items-center justify-center rounded-2xl bg-brand-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                <ImageIcon className="h-10 w-10" aria-hidden />
+                <span className="sr-only">No photo</span>
               </div>
             )}
           </div>
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{item.title}</h1>
-            <div className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
-              ${Number(item.price || 0).toFixed(0)}
-            </div>
-            <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              <span className="capitalize">{item.condition.replace('_', ' ')}</span>
-              <span className="px-2" aria-hidden>•</span>
-              <span>{item.location}</span>
-              {dateText ? (
+          <div className="flex flex-col">
+            <h1 className="text-4xl font-bold tracking-tight break-words text-slate-900 dark:text-white">{item.title}</h1>
+            <p
+              className={`mt-3 font-display text-3xl font-bold ${price > 0 ? 'text-slate-900 dark:text-white' : 'text-teal-700 dark:text-teal-300'}`}
+            >
+              {price > 0 ? `$${price.toFixed(0)}` : 'Free'}
+            </p>
+            {endsLabel ? <p className="mt-2 font-semibold text-rose-700 dark:text-rose-300">{endsLabel}</p> : null}
+
+            <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 border-y border-slate-200 py-5 text-[17px] dark:border-slate-700">
+              <dt className={term}>Condition</dt>
+              <dd className={value}>{condition}</dd>
+              {categoryLabel ? (
                 <>
-                  <span className="px-2" aria-hidden>•</span>
-                  <span>{dateText}</span>
+                  <dt className={term}>Category</dt>
+                  <dd className={value}>{categoryLabel}</dd>
                 </>
               ) : null}
-            </div>
-            {item.contact ? (
-              <div className="mt-3 text-sm">
-                <span className="font-medium text-slate-900 dark:text-slate-200">Contact: </span>
-                <span className="text-slate-700 dark:text-slate-300">{item.contact}</span>
-              </div>
-            ) : null}
+              {item.location ? (
+                <>
+                  <dt className={term}>Pick up</dt>
+                  <dd className={value}>{item.location}</dd>
+                </>
+              ) : null}
+              {item.contact ? (
+                <>
+                  <dt className={term}>Contact</dt>
+                  <dd className={value}>{item.contact}</dd>
+                </>
+              ) : null}
+              <dt className={term}>Listed</dt>
+              <dd className={value}>{formatPostTime(item.created_at)}</dd>
+            </dl>
+
             {item.description ? (
-              <p className="mt-4 text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{item.description}</p>
+              <p className="mt-6 text-lg whitespace-pre-wrap text-slate-800 dark:text-slate-200">{item.description}</p>
             ) : null}
             {isOwner || isModerator ? (
-              <DeleteMarketplaceItemButton id={item.id} title={item.title} moderating={isModerator} />
+              <div className="mt-6">
+                <DeleteMarketplaceItemButton id={item.id} title={item.title} moderating={isModerator} />
+              </div>
             ) : null}
           </div>
         </div>
-        <div className="mt-10">
+        <div className="mt-12">
           <CommentThread entityType="marketplace_item" entityId={item.id} />
         </div>
       </div>
