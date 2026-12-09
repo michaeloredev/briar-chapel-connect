@@ -35,9 +35,9 @@ export default function GroupTabs({
             scroll={false}
             aria-current={isActive ? 'page' : undefined}
             className={[
-              '-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition-colors sm:px-4',
+              '-mb-px inline-flex min-h-12 shrink-0 items-center gap-2 border-b-2 px-3 text-[15px] font-semibold transition-colors sm:px-4',
               isActive
-                ? 'border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-300'
+                ? 'border-brand-600 text-slate-900 dark:border-brand-200 dark:text-white'
                 : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white',
             ].join(' ')}
           >

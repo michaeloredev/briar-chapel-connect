@@ -209,7 +209,7 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
         title={isEdit ? `Edit ${group!.title}` : proposal ? 'Propose a group' : 'Create group'}
       >
         {isEdit ? <Pencil className="h-3.5 w-3.5" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
-        {isEdit ? 'Edit' : proposal ? 'Propose a Group' : 'Create Group'}
+        {isEdit ? 'Edit' : proposal ? 'Propose a group' : 'Create a group'}
       </button>
 
       {open && (
@@ -224,7 +224,7 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
           />
           <div className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-700">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{isEdit ? 'Edit Group' : proposal ? 'Propose a Group' : 'Create Group'}</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{isEdit ? 'Edit group' : proposal ? 'Propose a group' : 'Create a group'}</h2>
               <button
                 type="button"
                 className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, SearchX, Users } from 'lucide-react';
+import { Clock, Users } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getUserRole, hasRole } from '@/lib/auth/roles';
@@ -89,8 +89,8 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
     <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <PageHeader
-          title="Groups & Clubs"
-          description="Find your people — golf, tennis, dog walkers, book clubs and more."
+          title="Groups and clubs"
+          description="Find your people: golf, tennis, dog walkers, book clubs and more."
           actions={
             <SignedIn>
               {/* Anyone can propose; a site admin's group skips review. */}
@@ -102,7 +102,7 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
         {pending.length > 0 ? (
           <section
             aria-labelledby="pending-groups-heading"
-            className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-900/60 dark:bg-amber-950/30"
+            className="mb-10 rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6 dark:border-amber-800 dark:bg-amber-900/30"
           >
             <h2 id="pending-groups-heading" className="inline-flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
               <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden />
@@ -147,35 +147,26 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
           </section>
         ) : null}
 
-        {/* Filters */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-surface p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between dark:border-slate-700 dark:bg-slate-800">
-          <nav aria-label="Group type" className="flex flex-wrap gap-2">
-            <Link
-              href={groupsHref('', mineSelected)}
-              aria-current={!type ? 'page' : undefined}
-              className={[
-                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-                !type
-                  ? 'bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600',
-              ].join(' ')}
-            >
-              <Users className="h-4 w-4" aria-hidden />
-              All types
-            </Link>
-            {GROUP_TYPES.map((t) => {
+        {/* Filters: type chips, then whose groups */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <nav
+            aria-label="Group type"
+            className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          >
+            {[{ value: '', label: 'All', icon: Users, colorClasses: { icon: '' } }, ...GROUP_TYPES].map((t) => {
               const active = t.value === type;
               const Icon = t.icon;
               return (
                 <Link
-                  key={t.value}
+                  key={t.value || 'all'}
                   href={groupsHref(t.value, mineSelected)}
                   aria-current={active ? 'page' : undefined}
+                  scroll={false}
                   className={[
-                    'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
+                    'inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
                     active
-                      ? `${t.colorClasses.bg} ${t.colorClasses.icon} ring-2 ring-current`
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600',
+                      ? 'border-brand-600 bg-brand-600 font-semibold text-white dark:border-brand-200 dark:bg-brand-200 dark:text-slate-900'
+                      : 'border-slate-200 bg-surface text-slate-800 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
                   ].join(' ')}
                 >
                   <Icon className={['h-4 w-4', active ? '' : t.colorClasses.icon].join(' ')} aria-hidden />
@@ -185,7 +176,11 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
             })}
           </nav>
 
-          <div role="group" aria-label="Whose groups" className="inline-flex shrink-0 self-start rounded-full bg-slate-100 p-1 dark:bg-slate-900/60">
+          <div
+            role="group"
+            aria-label="Whose groups"
+            className="inline-flex shrink-0 self-start rounded-full border border-slate-200 bg-surface p-1 dark:border-slate-700 dark:bg-slate-800"
+          >
             {[
               { label: 'All groups', mine: false },
               { label: 'My groups', mine: true },
@@ -196,11 +191,12 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
                   key={opt.label}
                   href={groupsHref(type, opt.mine)}
                   aria-current={active ? 'page' : undefined}
+                  scroll={false}
                   className={[
-                    'rounded-full px-4 py-1.5 text-sm font-semibold transition-colors',
+                    'inline-flex min-h-9 items-center rounded-full px-4 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
                     active
-                      ? 'bg-surface text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white',
+                      ? 'bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900'
+                      : 'text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white',
                   ].join(' ')}
                 >
                   {opt.label}
@@ -211,39 +207,37 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
         </div>
 
         {/* Results */}
-        <div className="mt-8 flex items-baseline justify-between gap-3">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">{heading}</h2>
+        <div className="mt-10 mb-4 flex items-baseline justify-between gap-3">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{heading}</h2>
           {!needsSignIn ? (
-            <span className="text-sm text-slate-500 dark:text-slate-400">
+            <span className="text-[15px] text-slate-600 dark:text-slate-300">
               {groups.length === 1 ? '1 group' : `${groups.length} groups`}
             </span>
           ) : null}
         </div>
 
         {needsSignIn ? (
-          <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-surface px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-800">
-            <Users className="h-10 w-10 text-slate-400" aria-hidden />
-            <p className="text-slate-600 dark:text-slate-300">Sign in to see the groups you&apos;ve joined.</p>
+          <div className="flex flex-wrap items-center gap-4 border-t border-slate-200 pt-6 dark:border-slate-700">
+            <p className="text-lg text-slate-600 dark:text-slate-300">Sign in to see the groups you&apos;ve joined.</p>
             <SignInButton mode="modal">
-              <button className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <button className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100">
                 Sign in
               </button>
             </SignInButton>
           </div>
         ) : groups.length === 0 ? (
-          <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-surface px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-800">
-            <SearchX className="h-10 w-10 text-slate-400" aria-hidden />
-            <p className="text-slate-600 dark:text-slate-300">
-              {mineSelected ? "You haven't joined any groups here yet." : 'No groups here yet.'}
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-slate-200 pt-6 dark:border-slate-700">
+            <p className="text-lg text-slate-600 dark:text-slate-300">
+              {mineSelected ? "You haven't joined any groups here yet." : 'No groups of this kind yet. Propose one with the button above.'}
             </p>
             {type || mineSelected ? (
-              <Link href="/groups" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200">
+              <Link href="/groups" className="font-semibold text-brand-600 hover:underline dark:text-brand-300">
                 Browse all groups
               </Link>
             ) : null}
           </div>
         ) : (
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((g) => (
               <GroupCard
                 key={g.id}

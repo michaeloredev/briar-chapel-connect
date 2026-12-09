@@ -52,7 +52,7 @@ export default function JoinGroupButton({ groupId, isMember = false, className =
         ].join(' ')}
         disabled={joining}
       >
-        {joining ? (isMember ? 'Leaving…' : 'Joining…') : isMember ? 'Leave Group' : 'Join Group'}
+        {joining ? (isMember ? 'Leaving…' : 'Joining…') : isMember ? 'Leave group' : 'Join group'}
       </button>
     </div>
   );
