@@ -126,7 +126,7 @@ export function ProviderLogoCropDialog({
           </button>
           <button
             type="button"
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+            className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
             onClick={() => void handleApply()}
             disabled={applying}
           >

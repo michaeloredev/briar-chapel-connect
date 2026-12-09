@@ -130,7 +130,7 @@ export default async function MembersGroupsPage() {
                       <td className="px-4 py-3">
                         <Link
                           href={`/groups/${g.id}`}
-                          className="font-medium text-slate-900 hover:text-brand-700 dark:text-white dark:hover:text-brand-300"
+                          className="font-medium text-slate-900 hover:text-brand-700 dark:text-white dark:hover:text-brand-200"
                         >
                           {g.title}
                         </Link>
@@ -145,7 +145,7 @@ export default async function MembersGroupsPage() {
                             {owner.email && (
                               <a
                                 href={`mailto:${owner.email}`}
-                                className="text-xs text-slate-500 hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300 truncate max-w-[220px] block"
+                                className="text-xs text-slate-500 hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-200 truncate max-w-[220px] block"
                               >
                                 {owner.email}
                               </a>

@@ -77,7 +77,7 @@ export default function SignupFormDialog({ groupId }: { groupId: string }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
       >
         <ClipboardList className="h-4 w-4" aria-hidden />
         New sign-up
@@ -185,7 +185,7 @@ export default function SignupFormDialog({ groupId }: { groupId: string }) {
                   <button
                     type="button"
                     onClick={() => setSlots((prev) => [...prev, { ...EMPTY_SLOT }])}
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+                    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
                   >
                     <Plus className="h-4 w-4" aria-hidden />
                     Add slot
@@ -206,7 +206,7 @@ export default function SignupFormDialog({ groupId }: { groupId: string }) {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+                  className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading}
                 >
                   {loading ? 'Creating…' : 'Create sign-up'}

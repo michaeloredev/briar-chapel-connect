@@ -36,7 +36,7 @@ const SECTIONS: Section[] = [
     title: 'Groups & clubs',
     description: 'Find your people — golf, tennis, dog walkers, book clubs and more.',
     cta: 'Find a group',
-    iconColor: 'text-orange-600 dark:text-orange-400',
+    iconColor: 'text-rose-600 dark:text-rose-400',
   },
   {
     href: '/marketplace',
@@ -44,7 +44,7 @@ const SECTIONS: Section[] = [
     title: 'Marketplace',
     description: 'Buy, sell and give away with neighbors — no shipping required.',
     cta: 'Start browsing',
-    iconColor: 'text-emerald-600 dark:text-emerald-400',
+    iconColor: 'text-teal-600 dark:text-teal-400',
   },
   {
     href: '/services',
@@ -52,7 +52,7 @@ const SECTIONS: Section[] = [
     title: 'Local services',
     description: 'Plumbers, tutors, cleaners and more, recommended by neighbors.',
     cta: 'Find a pro',
-    iconColor: 'text-blue-600 dark:text-blue-400',
+    iconColor: 'text-indigo-600 dark:text-indigo-400',
   },
 ];
 
@@ -89,7 +89,7 @@ export default async function Home() {
           <div className="flex flex-col gap-6">
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
               Your neighborhood,
-              <span className="block text-brand-600 dark:text-brand-400">all in one place</span>
+              <span className="block text-brand-600 dark:text-brand-300">all in one place</span>
             </h2>
             <p className="max-w-xl text-lg sm:text-xl text-slate-600 dark:text-slate-300">
               Find local services, buy and sell with neighbors, and never miss what&apos;s happening around Briar Chapel.
@@ -97,14 +97,14 @@ export default async function Home() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/events"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 font-semibold text-white dark:bg-brand-200 dark:text-slate-900 shadow-sm hover:bg-brand-700 dark:hover:bg-brand-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
               >
                 See what&apos;s on
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 href="/marketplace"
-                className="inline-flex min-h-12 items-center rounded-full border-2 border-brand-600 px-6 font-semibold text-brand-600 hover:bg-brand-50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:border-brand-400 dark:text-brand-400 dark:hover:bg-slate-800 dark:focus:ring-offset-slate-900"
+                className="inline-flex min-h-12 items-center rounded-full border-2 border-brand-600 px-6 font-semibold text-brand-600 hover:bg-brand-50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:border-brand-400 dark:text-brand-300 dark:hover:bg-slate-800 dark:focus:ring-offset-slate-900"
               >
                 Browse the marketplace
               </Link>
@@ -115,7 +115,7 @@ export default async function Home() {
           <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-surface p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">Coming up</h3>
-              <Link href="/events" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
+              <Link href="/events" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200">
                 All events
               </Link>
             </div>
@@ -151,17 +151,17 @@ export default async function Home() {
             <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-surface p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
               <div className="flex items-center justify-between gap-3">
                 <h2 id="latest-news" className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-                  <Newspaper className="h-5 w-5 text-brand-600 dark:text-brand-400" aria-hidden />
+                  <Newspaper className="h-5 w-5 text-brand-600 dark:text-brand-300" aria-hidden />
                   Latest from the neighborhood
                 </h2>
-                <Link href="/news" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
+                <Link href="/news" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200">
                   See all
                 </Link>
               </div>
               {latestNews.length === 0 ? (
                 <p className="rounded-xl bg-surface-muted px-4 py-6 text-center text-slate-600 dark:bg-slate-900/50 dark:text-slate-300">
                   No posts yet.{' '}
-                  <Link href="/news" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">
+                  <Link href="/news" className="font-semibold text-brand-600 hover:underline dark:text-brand-300">
                     Share something with your neighbors
                   </Link>
                   .
@@ -218,7 +218,7 @@ export default async function Home() {
               {/* /news is protected: middleware sends a signed-out visitor to sign in, then back here. */}
               <Link
                 href="/news"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 font-semibold text-white dark:bg-brand-200 dark:text-slate-900 shadow-sm hover:bg-brand-700 dark:hover:bg-brand-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
               >
                 Sign in to read
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -244,7 +244,7 @@ export default async function Home() {
                 </span>
                 <span className="text-xl font-semibold text-slate-900 dark:text-white">{title}</span>
                 <span className="text-slate-600 dark:text-slate-300">{description}</span>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-brand-600 dark:text-brand-400">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-brand-600 dark:text-brand-300">
                   {cta}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
@@ -264,7 +264,7 @@ export default async function Home() {
             </div>
             <Link
               href="/marketplace"
-              className="inline-flex min-h-12 items-center rounded-full bg-brand-600 px-7 font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
+              className="inline-flex min-h-12 items-center rounded-full bg-brand-600 px-7 font-semibold text-white dark:bg-brand-200 dark:text-slate-900 shadow-sm hover:bg-brand-700 dark:hover:bg-brand-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
             >
               List an item
             </Link>

@@ -137,7 +137,7 @@ export default function RecommendProviderDialog({ signedIn, sectionSlug = '', se
                 <button
                   type="button"
                   onClick={close}
-                  className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 >
                   Done
                 </button>
@@ -207,7 +207,7 @@ export default function RecommendProviderDialog({ signedIn, sectionSlug = '', se
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+                    className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   >
                     {saving ? 'Sending…' : 'Send recommendation'}
                   </button>

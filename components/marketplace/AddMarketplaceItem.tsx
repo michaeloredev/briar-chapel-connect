@@ -131,7 +131,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
     <>
       <button
         type="button"
-        className={`inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white text-sm font-medium hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`}
+        className={`inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -323,7 +323,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading || uploading || !contact.trim()}
                 >
                   {loading || uploading ? 'Saving…' : 'Save'}

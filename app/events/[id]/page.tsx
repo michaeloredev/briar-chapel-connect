@@ -129,7 +129,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                 <dd className="text-sm">
                   <Link
                     href={`/groups/${event.group_id}`}
-                    className="text-brand-600 dark:text-brand-400 hover:underline focus:outline-none focus:ring-2 focus:ring-brand-500 rounded"
+                    className="text-brand-600 dark:text-brand-300 hover:underline focus:outline-none focus:ring-2 focus:ring-brand-500 rounded"
                   >
                     {groupTitle ?? 'View group'}
                   </Link>

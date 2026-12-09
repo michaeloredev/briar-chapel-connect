@@ -150,9 +150,9 @@ export default function EventCalendar({
                   className={[
                     'h-9 w-9 rounded-full text-sm flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-brand-500',
                     isSelected
-                      ? 'bg-brand-600 font-semibold text-white'
+                      ? 'bg-brand-600 font-semibold text-white dark:bg-brand-200 dark:text-slate-900'
                       : isToday
-                        ? 'font-semibold text-brand-600 ring-1 ring-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:ring-brand-400 dark:hover:bg-slate-700'
+                        ? 'font-semibold text-brand-600 ring-1 ring-brand-600 hover:bg-brand-50 dark:text-brand-300 dark:ring-brand-400 dark:hover:bg-slate-700'
                         : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700',
                   ].join(' ')}
                   aria-current={isToday ? 'date' : undefined}

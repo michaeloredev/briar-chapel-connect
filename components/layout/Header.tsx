@@ -17,7 +17,7 @@ const NAV_LINKS = [
 
 function navLinkClass(active: boolean) {
   return active
-    ? 'text-brand-600 dark:text-brand-400 font-medium'
+    ? 'text-brand-600 dark:text-brand-300 font-medium'
     : 'text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors';
 }
 
@@ -70,7 +70,7 @@ export function Header() {
               <ThemeToggle />
               <SignedOut>
                 <SignInButton mode="modal">
-                  <button className="px-4 py-2 text-sm font-medium bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors shadow-sm">
+                  <button className="px-4 py-2 text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 rounded-lg hover:bg-brand-700 dark:hover:bg-brand-100 transition-colors shadow-sm">
                     Sign In
                   </button>
                 </SignInButton>

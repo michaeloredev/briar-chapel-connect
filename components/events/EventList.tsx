@@ -53,7 +53,7 @@ export default function EventList({
                     <Link
                       href={`/events/${e.id}`}
                       className={[
-                        'font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-400 focus:outline-none after:absolute after:inset-0 after:rounded-xl',
+                        'font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-200 focus:outline-none after:absolute after:inset-0 after:rounded-xl',
                         cancelled
                           ? 'text-slate-500 dark:text-slate-400 line-through'
                           : 'text-slate-900 dark:text-white',

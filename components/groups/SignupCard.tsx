@@ -115,7 +115,7 @@ export default function SignupCard({ signup, canParticipate }: { signup: SignupV
                       setClaimingSlot(slot.id);
                       setNote('');
                     }}
-                    className="rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     Sign up
                   </button>
@@ -144,7 +144,7 @@ export default function SignupCard({ signup, canParticipate }: { signup: SignupV
                   <button
                     type="submit"
                     disabled={busy}
-                    className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+                    className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   >
                     {busy ? 'Saving…' : 'Confirm'}
                   </button>

@@ -83,7 +83,7 @@ export function ProviderList({
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white text-sm font-medium hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <Plus className="h-4 w-4" aria-hidden />
               Add provider
@@ -113,7 +113,7 @@ export function ProviderList({
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white text-sm font-medium hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <Plus className="h-4 w-4" aria-hidden />
             Add provider

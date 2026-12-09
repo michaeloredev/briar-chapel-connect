@@ -60,7 +60,7 @@ export default function JoinRequestList({ requests }: { requests: JoinRequestVie
                 type="button"
                 onClick={() => decide(r.id, 'approve')}
                 disabled={busyId !== null}
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
               >
                 <Check className="h-4 w-4" aria-hidden />
                 {busyId === r.id ? 'Saving…' : 'Approve'}

@@ -173,7 +173,7 @@ export default function NewsComposer() {
           <button
             type="submit"
             disabled={submitting || !content.trim()}
-            className="ml-auto inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-60 dark:focus:ring-offset-slate-800"
+            className="ml-auto inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 shadow-sm hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-60 dark:focus:ring-offset-slate-800"
           >
             {submitting ? 'Posting…' : 'Post'}
           </button>

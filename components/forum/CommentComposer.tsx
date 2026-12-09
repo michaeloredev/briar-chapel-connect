@@ -152,7 +152,7 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
         <div className="mt-2 flex items-center justify-end">
           <button
             type="submit"
-            className="px-3 py-1.5 rounded-md bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+            className="px-3 py-1.5 rounded-md bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
             disabled={disabled || submitting || uploading || !value.trim()}
           >
             {submitting || uploading ? 'Posting…' : 'Post'}

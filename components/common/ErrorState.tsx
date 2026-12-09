@@ -24,7 +24,7 @@ export default function ErrorState({ icon: Icon, eyebrow, title, message, childr
           <Icon className="h-7 w-7" aria-hidden />
         </div>
         {eyebrow ? (
-          <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-400">{eyebrow}</p>
+          <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">{eyebrow}</p>
         ) : null}
         <h1 className={`${eyebrow ? 'mt-2' : 'mt-6'} text-3xl font-bold tracking-tight text-slate-900 dark:text-white`}>
           {title}
@@ -37,7 +37,7 @@ export default function ErrorState({ icon: Icon, eyebrow, title, message, childr
 }
 
 const primary =
-  'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
+  'inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 transition-colors hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
 const secondary =
   'inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800';
 

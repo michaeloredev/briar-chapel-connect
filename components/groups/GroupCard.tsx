@@ -53,7 +53,7 @@ export default function GroupCard({ id, title, description, location, type, imag
           <h3>
             <Link
               href={`/groups/${id}`}
-              className="text-lg font-semibold text-slate-900 group-hover:text-brand-600 focus:outline-none after:absolute after:inset-0 after:rounded-2xl dark:text-white dark:group-hover:text-brand-400"
+              className="text-lg font-semibold text-slate-900 group-hover:text-brand-600 focus:outline-none after:absolute after:inset-0 after:rounded-2xl dark:text-white dark:group-hover:text-brand-200"
             >
               {title}
             </Link>
@@ -67,7 +67,7 @@ export default function GroupCard({ id, title, description, location, type, imag
               </span>
             ) : null}
             {isMember ? (
-              <span className="rounded-full border border-brand-400 px-2 py-0.5 text-xs font-medium text-brand-500 dark:border-brand-400 dark:text-brand-400">
+              <span className="rounded-full border border-brand-400 px-2 py-0.5 text-xs font-medium text-brand-500 dark:border-brand-400 dark:text-brand-300">
                 Member
               </span>
             ) : null}
@@ -89,7 +89,7 @@ export default function GroupCard({ id, title, description, location, type, imag
         {isPrivate && !isMember ? (
           // Asking to join takes a note, so it happens on the group's page;
           // the whole card already links there.
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-600 px-4 py-1.5 text-sm font-semibold text-brand-600 dark:border-brand-400 dark:text-brand-400" aria-hidden>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-600 px-4 py-1.5 text-sm font-semibold text-brand-600 dark:border-brand-400 dark:text-brand-300" aria-hidden>
             <Lock className="h-3.5 w-3.5" />
             Request to join
           </span>
@@ -100,7 +100,7 @@ export default function GroupCard({ id, title, description, location, type, imag
         ) : (
           <JoinGroupButton groupId={id} isMember={isMember} className="relative z-10" />
         )}
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400" aria-hidden>
+        <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-300" aria-hidden>
           View group
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </span>

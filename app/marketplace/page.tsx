@@ -72,7 +72,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
               </SignedIn>
               <SignedOut>
                 <SignInButton mode="modal">
-                  <button className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white text-sm font-medium hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <button className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
                     List an item
                   </button>
                 </SignInButton>

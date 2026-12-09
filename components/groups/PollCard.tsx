@@ -127,7 +127,7 @@ export default function PollCard({ poll, canParticipate }: { poll: PollView; can
                         'flex h-5 w-5 shrink-0 items-center justify-center border',
                         poll.allowMultiple ? 'rounded' : 'rounded-full',
                         o.votedByMe
-                          ? 'border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-500'
+                          ? 'border-brand-600 bg-brand-600 text-white dark:border-brand-400 dark:bg-brand-200 dark:text-slate-900'
                           : 'border-slate-300 dark:border-slate-500',
                       ].join(' ')}
                       aria-hidden

@@ -30,7 +30,7 @@ export default function ServicesNav({ counts }: Props) {
     <span
       className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs tabular-nums ${
         active
-          ? 'bg-brand-600 text-white'
+          ? 'bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900'
           : n > 0
             ? 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
             : 'text-slate-400 dark:text-slate-500'

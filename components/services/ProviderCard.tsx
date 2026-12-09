@@ -214,7 +214,7 @@ export function ProviderCard({
             href={website.startsWith('http') ? website : `https://${website}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-brand-600 hover:underline dark:text-brand-400"
+            className="break-all text-brand-600 hover:underline dark:text-brand-300"
             title="Website"
           >
             {website}
@@ -364,7 +364,7 @@ export function ProviderCard({
                         href={record.website.startsWith('http') ? record.website : `https://${record.website}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-brand-600 hover:underline dark:text-brand-400"
+                      className="text-brand-600 hover:underline dark:text-brand-300"
                     >
                         {record.website}
                     </a>
@@ -558,7 +558,7 @@ export function ProviderCard({
                         }
                       }}
                       disabled={submittingReview}
-                      className="px-4 py-2 rounded-md bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="px-4 py-2 rounded-md bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       {submittingReview ? 'Submitting…' : 'Submit Review'}
                     </button>

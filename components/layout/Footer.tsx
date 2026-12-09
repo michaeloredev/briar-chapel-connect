@@ -33,7 +33,7 @@ export function Footer() {
           <a
             href="#top"
             aria-label="Back to top"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white transition-colors hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 transition-colors hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
           >
             <ArrowUp className="h-5 w-5" aria-hidden />
           </a>

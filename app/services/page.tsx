@@ -39,7 +39,7 @@ export default async function ServicesPage() {
             >
               <div className="mb-3 flex items-baseline justify-between gap-3">
                 <h2 id={`section-${section.slug}`} className="text-lg font-semibold text-slate-900 dark:text-white">
-                  <Link href={`/services/${section.slug}`} className="hover:text-brand-700 dark:hover:text-brand-300">
+                  <Link href={`/services/${section.slug}`} className="hover:text-brand-700 dark:hover:text-brand-200">
                     {section.title}
                   </Link>
                 </h2>
@@ -82,7 +82,7 @@ export default async function ServicesPage() {
 
               <Link
                 href={`/services/${section.slug}`}
-                className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+                className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
               >
                 See the whole section
                 <ChevronRight className="h-4 w-4" aria-hidden />

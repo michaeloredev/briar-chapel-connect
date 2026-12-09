@@ -355,7 +355,7 @@ export function ProviderFormDialog({
                         />
                         <button
                           type="button"
-                          className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+                          className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
                           onClick={() => {
                             setLogoFile(null);
                             setRemoteImageUrl(null);
@@ -422,7 +422,7 @@ export function ProviderFormDialog({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading || logoUploading}
                 >
                   {loading || logoUploading ? 'Saving…' : 'Save'}

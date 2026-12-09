@@ -122,7 +122,7 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
                   <div className="min-w-0">
                     <Link
                       href={`/groups/${g.id}`}
-                      className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
+                      className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-200"
                     >
                       {g.title}
                     </Link>
@@ -156,7 +156,7 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
               className={[
                 'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
                 !type
-                  ? 'bg-brand-600 text-white'
+                  ? 'bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600',
               ].join(' ')}
             >
@@ -225,7 +225,7 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
             <Users className="h-10 w-10 text-slate-400" aria-hidden />
             <p className="text-slate-600 dark:text-slate-300">Sign in to see the groups you&apos;ve joined.</p>
             <SignInButton mode="modal">
-              <button className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <button className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 Sign in
               </button>
             </SignInButton>
@@ -237,7 +237,7 @@ export default async function GroupsPage({ searchParams }: { searchParams: Searc
               {mineSelected ? "You haven't joined any groups here yet." : 'No groups here yet.'}
             </p>
             {type || mineSelected ? (
-              <Link href="/groups" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
+              <Link href="/groups" className="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200">
                 Browse all groups
               </Link>
             ) : null}

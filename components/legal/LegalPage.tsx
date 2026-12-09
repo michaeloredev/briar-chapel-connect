@@ -40,7 +40,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 /** In-text link styled for prose. */
 export function LegalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300">
+    <Link href={href} className="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200">
       {children}
     </Link>
   );
