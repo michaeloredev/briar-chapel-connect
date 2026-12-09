@@ -425,6 +425,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
             {tab === 'discussion' ? (
               <div>
                 <CommentThread
+                  heading={null}
                   entityType="group"
                   entityId={group.id}
                   canPost={isMember}

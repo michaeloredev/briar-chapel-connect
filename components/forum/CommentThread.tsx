@@ -11,6 +11,8 @@ type Props = {
   entityType: string;
   entityId: string;
   className?: string;
+  /** Section heading; null when the page already names the section (a group's Discussion tab). */
+  heading?: string | null;
   /**
    * False makes the thread read-only for a signed-in visitor who may not post
    * here, showing `readOnlyNotice` in place of the composer. The API and RLS
@@ -25,7 +27,15 @@ type Props = {
   canModerate?: boolean;
 };
 
-export default function CommentThread({ entityType, entityId, className = '', canPost = true, readOnlyNotice, canModerate = false }: Props) {
+export default function CommentThread({
+  entityType,
+  entityId,
+  className = '',
+  heading = 'Comments',
+  canPost = true,
+  readOnlyNotice,
+  canModerate = false,
+}: Props) {
   const { userId } = useAuth();
   const { hasRole } = useRole();
   const [comments, setComments] = React.useState<Comment[] | null>(null);
@@ -126,10 +136,17 @@ export default function CommentThread({ entityType, entityId, className = '', ca
 
   return (
     <div className={className}>
-      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Comments</h2>
-      {loading ? <p className="mt-2 text-sm text-slate-500">Loading…</p> : null}
-      {error ? <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p> : null}
-      <div className="mt-3">
+      {heading ? (
+        <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          {heading}
+          {comments?.length ? (
+            <span className="ml-2 font-sans text-lg font-normal text-slate-600 dark:text-slate-400">{comments.length}</span>
+          ) : null}
+        </h2>
+      ) : null}
+      {loading ? <p className="mt-3 text-slate-600 dark:text-slate-400">Loading comments…</p> : null}
+      {error ? <p className="mt-3 text-red-700 dark:text-red-300">{error}</p> : null}
+      <div className={heading ? 'mt-4' : ''}>
         <SignedIn>
           {canPost ? (
             <CommentComposer onSubmit={(text, images) => postWithImages(text, images)} />
@@ -139,17 +156,17 @@ export default function CommentThread({ entityType, entityId, className = '', ca
         </SignedIn>
         <SignedOut>
           <SignInButton mode="modal">
-            <button className="text-sm text-brand-600 hover:underline dark:text-brand-300">
+            <button className="inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline dark:text-brand-300">
               Sign in to comment
             </button>
           </SignInButton>
         </SignedOut>
       </div>
-      <div className="mt-4">
+      <div className="mt-6">
         {!comments || comments.length === 0 ? (
-          <p className="text-sm text-slate-600 dark:text-slate-300">No comments yet.</p>
+          loading ? null : <p className="text-slate-600 dark:text-slate-300">No comments yet. Start the conversation.</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
             {tree!.roots.map((c) => (
               <CommentItem
                 key={c.id}

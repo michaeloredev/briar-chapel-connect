@@ -94,7 +94,7 @@ export default function NewsComposer({ focusOnMount = false }: { focusOnMount?: 
     <>
       <form
         onSubmit={onSubmit}
-        className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+        className="rounded-2xl border border-slate-200 bg-surface p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-800"
       >
         <label htmlFor="news-content" className="sr-only">
           Your post

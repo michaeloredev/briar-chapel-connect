@@ -45,20 +45,23 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
   const isAdmin = hasRole(role, 'admin');
 
   const chip = (active: boolean) =>
-    `inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
+    `inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
       active
-        ? 'bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900'
-        : 'bg-surface text-slate-700 border border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700'
+        ? 'border-brand-600 bg-brand-600 font-semibold text-white dark:border-brand-200 dark:bg-brand-200 dark:text-slate-900'
+        : 'border-slate-200 bg-surface text-slate-800 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'
     }`;
 
   return (
     <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <PageHeader title="News" description="What neighbors are talking about. Only signed-in members can see this page." />
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+        <PageHeader title="News" description="What neighbors are talking about. Only signed-in members see this page." />
 
         <NewsComposer focusOnMount={newParam === '1'} />
 
-        <nav aria-label="Filter by category" className="mt-8 flex flex-wrap gap-2">
+        <nav
+          aria-label="Filter by category"
+          className="-mx-4 mt-10 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        >
           <Link href={feedHref(undefined)} className={chip(!filter)} aria-current={!filter ? 'page' : undefined}>
             All
           </Link>
@@ -74,9 +77,9 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
           ))}
         </nav>
 
-        <div className="mt-6 flex flex-col gap-4">
+        <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
           {posts.length === 0 ? (
-            <p className="rounded-2xl border border-slate-200 bg-surface p-8 text-center text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <p className="py-6 text-lg text-slate-600 dark:text-slate-300">
               {before
                 ? 'No older posts.'
                 : filter
