@@ -79,8 +79,8 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
     <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <PageHeader
-          title="Community Events"
-          description="Find yard sales, meetups, and local happenings."
+          title="Events"
+          description="Yard sales, meetups and everything on the neighborhood calendar."
           actions={
             <SignedIn>
               <RoleGate minimum="admin">
@@ -89,11 +89,11 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
             </SignedIn>
           }
         />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-12">
           <div className="lg:sticky lg:top-6">
             <EventCalendar selectedYMD={selectedYMD} viewedYM={viewedYM} events={events} />
           </div>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-10">
             <EventList selectedYMD={selectedYMD} events={events} />
             <UpcomingEvents selectedYMD={selectedYMD} events={events} />
           </div>

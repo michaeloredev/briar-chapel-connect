@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EVENT_CATEGORIES, getCategoryMeta } from '@/lib/data/event-categories';
-import { eventDayKeys, formatLocalDate, formatLocalMonth, formatMonthHeading, parseYM, siteToday } from '@/lib/utils/date';
+import { eventDayKeys, formatDayHeading, formatLocalDate, formatLocalMonth, formatMonthHeading, parseYM, siteToday } from '@/lib/utils/date';
 import type { EventListItem } from './types';
 
 export default function EventCalendar({
@@ -91,23 +91,23 @@ export default function EventCalendar({
 
   return (
     <div
-      className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-surface dark:bg-slate-800 p-6 shadow-sm"
+      className="rounded-2xl border border-slate-200 bg-surface p-5 sm:p-6 dark:border-slate-700 dark:bg-slate-800"
       aria-busy={pending}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">{monthName}</h2>
+        <h2 className="font-display text-lg font-bold whitespace-nowrap text-slate-900 sm:text-xl dark:text-white">{monthName}</h2>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={goToToday}
-            className="mr-1 rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="mr-1 inline-flex min-h-9 items-center rounded-full border border-slate-300 px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Today
           </button>
           <button
             type="button"
             onClick={() => goToMonth(-1)}
-            className="p-2 rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700"
             aria-label="Previous month"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden />
@@ -115,7 +115,7 @@ export default function EventCalendar({
           <button
             type="button"
             onClick={() => goToMonth(1)}
-            className="p-2 rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700"
             aria-label="Next month"
           >
             <ChevronRight className="w-5 h-5" aria-hidden />
@@ -123,7 +123,7 @@ export default function EventCalendar({
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-7 text-center text-xs font-medium text-slate-500">
+      <div className="mt-4 grid grid-cols-7 text-center text-[13px] text-slate-600 dark:text-slate-400">
         <div>Sun</div>
         <div>Mon</div>
         <div>Tue</div>
@@ -136,7 +136,7 @@ export default function EventCalendar({
         {weeks.map((w, wi) =>
           w.map((d, di) => {
             if (d === null) {
-              return <div key={`${wi}-${di}`} className="h-12" />;
+              return <div key={`${wi}-${di}`} className="h-14" />;
             }
             const iso = formatLocalDate(new Date(viewYear, viewMonth, d));
             const isSelected = selectedYMD === iso;
@@ -148,7 +148,7 @@ export default function EventCalendar({
                   type="button"
                   onClick={() => onSelect(d)}
                   className={[
-                    'h-9 w-9 rounded-full text-sm flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-brand-500',
+                    'h-10 w-10 rounded-full text-[15px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-brand-500',
                     isSelected
                       ? 'bg-brand-600 font-semibold text-white dark:bg-brand-200 dark:text-slate-900'
                       : isToday
@@ -157,7 +157,7 @@ export default function EventCalendar({
                   ].join(' ')}
                   aria-current={isToday ? 'date' : undefined}
                   aria-pressed={isSelected}
-                  aria-label={`Select ${iso}`}
+                  aria-label={formatDayHeading(iso)}
                 >
                   {d}
                 </button>
@@ -180,7 +180,7 @@ export default function EventCalendar({
         )}
       </div>
 
-      <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-200 pt-4 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
+      <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-200 pt-4 text-[13px] text-slate-600 dark:border-slate-700 dark:text-slate-300">
         {EVENT_CATEGORIES.map((c) => (
           <li key={c.value} className="inline-flex items-center gap-1.5">
             <span className={['h-2 w-2 rounded-full', c.dotClasses].join(' ')} aria-hidden />

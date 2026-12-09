@@ -92,8 +92,8 @@ export default function EventFormDialog({
   defaultOpen = false,
 }: Props) {
   const isEdit = Boolean(event);
-  const label = buttonLabel ?? (isEdit ? 'Edit' : 'Add Event');
-  const heading = dialogTitle ?? (isEdit ? 'Edit Event' : 'Create Event');
+  const label = buttonLabel ?? (isEdit ? 'Edit' : 'Add an event');
+  const heading = dialogTitle ?? (isEdit ? 'Edit event' : 'New event');
   const router = useRouter();
   const [open, setOpen] = React.useState(defaultOpen);
   const [loading, setLoading] = React.useState(false);

@@ -25,7 +25,7 @@ function EventChip({ event, large = false }: { event: WeekEvent; large?: boolean
       href={`/events/${event.id}`}
       className={`flex flex-col rounded-lg px-2.5 py-2 transition-[filter] hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:brightness-110 ${meta.badgeClasses}`}
     >
-      <span className={`text-[13px] font-bold ${meta.tileClasses}`}>{event.time}</span>
+      <span className={`text-[13px] font-bold ${meta.textClasses}`}>{event.time}</span>
       <span className={`${large ? 'text-base' : 'text-sm'} leading-snug font-normal text-slate-900 dark:text-white`}>
         {event.title}
       </span>

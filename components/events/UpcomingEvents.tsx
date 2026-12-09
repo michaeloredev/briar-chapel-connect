@@ -1,16 +1,17 @@
 'use client';
 
-import Link from 'next/link';
-import DateTile from '@/components/events/DateTile';
-import { addDays, eventDayKeys, formatTime, siteToday } from '@/lib/utils/date';
+import AgendaRow from '@/components/events/AgendaRow';
+import { addDays, dayOfMonth, eventDayKeys, shortWeekday, siteToday } from '@/lib/utils/date';
 import type { EventListItem } from './types';
 
-const LIMIT = 5;
+const LIMIT = 12;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /**
- * The next few events after the selected day, so an empty day still points
- * somewhere. Drawn from the events the page already loaded, which reach about
- * two months past the month on screen.
+ * What comes after the selected day, grouped by day, so an empty day still
+ * points somewhere and the page reads as an agenda. Drawn from the events
+ * the page already loaded, which reach about two months past the month on
+ * screen.
  */
 export default function UpcomingEvents({
   selectedYMD,
@@ -29,27 +30,41 @@ export default function UpcomingEvents({
 
   if (upcoming.length === 0) return null;
 
+  const groups: { ymd: string; events: EventListItem[] }[] = [];
+  for (const { event, firstDay } of upcoming) {
+    const last = groups[groups.length - 1];
+    if (last?.ymd === firstDay) last.events.push(event);
+    else groups.push({ ymd: firstDay, events: [event] });
+  }
+
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-surface dark:bg-slate-800 p-6 shadow-sm">
-      <h2 className="text-lg font-bold text-slate-900 dark:text-white">Coming up</h2>
-      <ul className="mt-4 flex flex-col gap-3">
-        {upcoming.map(({ event }) => (
-          <li key={event.id}>
-            <Link
-              href={`/events/${event.id}`}
-              className="flex items-center gap-4 rounded-xl bg-surface-muted p-3 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900/50 dark:hover:bg-slate-900"
-            >
-              <DateTile iso={event.date} category={event.category} />
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="truncate font-semibold text-slate-900 dark:text-white">{event.title}</span>
-                <span className="truncate text-sm text-slate-600 dark:text-slate-300">
-                  {formatTime(event.date)} · {event.location}
-                </span>
+    <section aria-labelledby="coming-up" className="flex flex-col gap-3">
+      <h2 id="coming-up" className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Coming up
+      </h2>
+      <div className="flex flex-col gap-2">
+        {groups.map((group) => (
+          <section
+            key={group.ymd}
+            aria-label={`${shortWeekday(group.ymd)} ${MONTHS[Number(group.ymd.slice(5, 7)) - 1]} ${dayOfMonth(group.ymd)}`}
+            className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 sm:grid-cols-[4.5rem_minmax(0,1fr)]"
+          >
+            <div className="flex flex-col pt-3">
+              <span className="font-display text-3xl leading-none font-bold text-slate-900 sm:text-4xl dark:text-white">
+                {dayOfMonth(group.ymd)}
               </span>
-            </Link>
-          </li>
+              <span className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                {shortWeekday(group.ymd)}, {MONTHS[Number(group.ymd.slice(5, 7)) - 1]}
+              </span>
+            </div>
+            <ul>
+              {group.events.map((event) => (
+                <AgendaRow key={event.id} event={event} dayYMD={group.ymd} />
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
