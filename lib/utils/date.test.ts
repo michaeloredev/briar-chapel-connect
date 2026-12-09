@@ -1,17 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  dayOfMonth,
   eventDayKeys,
   formatDateRange,
   formatDayHeading,
   formatMonthHeading,
   formatPostTime,
+  formatWeekRange,
   fromDateTimeLocalValue,
   isValidYM,
   isValidYMD,
+  shortWeekday,
   siteDayKey,
   siteDayStart,
   toDateTimeLocalValue,
+  weekdayOf,
+  weekStart,
 } from '@/lib/utils/date';
 
 // Every assertion here is in Briar Chapel time (America/New_York), whatever
@@ -182,5 +187,25 @@ describe('formatPostTime', () => {
 
   it('returns an empty string for an invalid date', () => {
     expect(formatPostTime('not a date', now)).toBe('');
+  });
+});
+
+describe('week helpers', () => {
+  it('knows the day of the week', () => {
+    expect(weekdayOf('2026-12-08')).toBe(2); // a Tuesday
+    expect(shortWeekday('2026-12-13')).toBe('Sun');
+    expect(dayOfMonth('2026-12-08')).toBe(8);
+  });
+
+  it('starts weeks on Monday', () => {
+    expect(weekStart('2026-12-07')).toBe('2026-12-07'); // Monday itself
+    expect(weekStart('2026-12-08')).toBe('2026-12-07');
+    expect(weekStart('2026-12-13')).toBe('2026-12-07'); // Sunday ends the week
+    expect(weekStart('2027-01-01')).toBe('2026-12-28'); // across a year end
+  });
+
+  it('labels a week', () => {
+    expect(formatWeekRange('2026-12-07')).toBe('December 7 to 13');
+    expect(formatWeekRange('2026-12-28')).toBe('December 28 to January 3');
   });
 });
