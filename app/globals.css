@@ -6,73 +6,98 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #e9edf2;
-  --foreground: #171717;
+  --background: #e9f1fb;
+  --foreground: #13294b;
 }
 
 /* No-JS fallback: follow the OS unless the user has explicitly chosen light. */
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #13294b;
+    --foreground: #eef2f6;
   }
 }
 
 :root.dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #13294b;
+  --foreground: #eef2f6;
 }
 
-/* ── Site colors ────────────────────────────────────────────────────────────
-   The accent color (buttons, links, active tabs, focus rings) is `brand`. Every
-   bg-brand-*, text-brand-*, border-brand-* and ring-brand-* class in the app
-   reads these, so changing the site's accent color means editing only this
-   block, and the dev server shows it everywhere at once.
+/* ── Site colors: "All blue" ───────────────────────────────────────────────
+   One hue, no second accent. The design lives in the "Briar Chapel Connect
+   redesign" canvas, whose style sheet lists every color below.
 
-   To try a new color: generate a 50-950 scale from one color at
-   https://uicolors.app or https://www.tints.dev (pick "Tailwind" output), and
-   paste the values over these. Hex works as well as oklch, e.g. #2563eb.
-   500-600 is the main button color; 50-100 are light tints for backgrounds;
-   300-400 are what dark mode uses for text and links.
+   brand: buttons, links, active tabs, focus rings. Every bg-brand-*,
+   text-brand-*, border-brand-* and ring-brand-* class reads these, so the
+   accent changes here and nowhere else. 600 (#2b5c8a, slate blue) is the main
+   button color; 50-100 are light tints; 300-400 are dark mode's links.
 
-   These start as Tailwind's own blue, so nothing looks different yet.
-   Neutrals (slate) and status colors (red for errors, amber for warnings)
-   stay Tailwind's, as do category colors that are deliberately different
-   hues: event, group-type and news category tags, the home page section
-   tiles, service icons, and role badges. */
+   slate: Tailwind's neutral scale, re-tinted toward the brand blue so every
+   existing slate-* class follows the palette. Light mode reads it as text
+   (600 body, 500 meta, 900 headings) and lines (200); dark mode reads it as
+   the page (900, a deep navy rather than near-black), cards (800), lines
+   (700) and text (300 body, 400 meta).
+
+   Status colors (red errors, amber warnings) and category colors that are
+   deliberately other hues stay Tailwind's: event, group-type and news
+   category tags, the home page section icons, service icons, role badges. */
 @theme {
-  --color-brand-50: oklch(97% 0.014 254.604);
-  --color-brand-100: oklch(93.2% 0.032 255.585);
-  --color-brand-200: oklch(88.2% 0.059 254.128);
-  --color-brand-300: oklch(80.9% 0.105 251.813);
-  --color-brand-400: oklch(70.7% 0.165 254.624);
-  --color-brand-500: oklch(62.3% 0.214 259.815);
-  --color-brand-600: oklch(54.6% 0.245 262.881);
-  --color-brand-700: oklch(48.8% 0.243 264.376);
-  --color-brand-800: oklch(42.4% 0.199 265.638);
-  --color-brand-900: oklch(37.9% 0.146 265.522);
-  --color-brand-950: oklch(28.2% 0.091 267.935);
+  --color-brand-50: #f0f6fc;
+  --color-brand-100: #dbe9f9;
+  --color-brand-200: #bcd6f0;
+  --color-brand-300: #9cc3e6;
+  --color-brand-400: #6e9fcb;
+  --color-brand-500: #4579a8;
+  --color-brand-600: #2b5c8a;
+  --color-brand-700: #234c73;
+  --color-brand-800: #1d3e5e;
+  --color-brand-900: #182f48;
+  --color-brand-950: #0f1f33;
+
+  --color-slate-50: #f3f7fc;
+  --color-slate-100: #e4ecf6;
+  --color-slate-200: #cfdcec;
+  --color-slate-300: #bccbdf;
+  --color-slate-400: #8fa3bd;
+  --color-slate-500: #5a6b80;
+  --color-slate-600: #44566c;
+  --color-slate-700: #2c4775;
+  --color-slate-800: #1a3560;
+  --color-slate-900: #13294b;
+  --color-slate-950: #0c1d38;
+
+  /* Page and card surfaces. Light mode's are a pale sky blue rather than white;
+     dark mode's page gradient is navy, a step darker than its cards (slate-800)
+     so they stand off it. Change the look of the page here, not in the
+     components. */
+  --color-page-top: #edf3fc;          /* page background gradient, top */
+  --color-page-bottom: #e4edf8;       /* page background gradient, bottom */
+  --color-page-top-dark: #13294b;     /* dark page gradient, top */
+  --color-page-bottom-dark: #102342;  /* dark page gradient, bottom */
+  --color-surface: #f8fbff;           /* cards, panels, dialogs, inputs */
+  --color-surface-muted: #eef4fc;     /* insets and hover rows inside a card */
 }
 
-/* Light-mode surfaces, toned down from pure white so day mode is easier on
-   the eyes. Dark mode never sees these: every use is paired with a dark:
-   class. Change the look of light mode here, not in the components. */
-@theme {
-  --color-page-top: #eef1f5;     /* page background gradient, top */
-  --color-page-bottom: #e3e8ee;  /* page background gradient, bottom */
-  --color-surface: #f8f9fb;      /* cards, panels, dialogs, inputs */
-  --color-surface-muted: #eef1f5;/* insets and hover rows inside a card */
-}
-
+/* Rubik for headings, Atkinson Hyperlegible Next for everything else. Both are
+   loaded in app/layout.tsx, which sets these variables on <body>. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
 }

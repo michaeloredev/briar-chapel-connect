@@ -11,7 +11,7 @@ export interface LegalPageProps {
 /** Shared frame for the privacy policy and terms: a readable column of prose. */
 export default function LegalPage({ title, updated, intro, children }: LegalPageProps) {
   return (
-    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>

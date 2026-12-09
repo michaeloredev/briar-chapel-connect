@@ -18,7 +18,7 @@ export interface ErrorStateProps {
  */
 export default function ErrorState({ icon: Icon, eyebrow, title, message, children }: ErrorStateProps) {
   return (
-    <div className="flex flex-1 items-center justify-center bg-linear-to-b from-page-top to-page-bottom px-4 py-20 dark:from-slate-900 dark:to-slate-800">
+    <div className="flex flex-1 items-center justify-center bg-linear-to-b from-page-top to-page-bottom px-4 py-20 dark:from-page-top-dark dark:to-page-bottom-dark">
       <div className="w-full max-w-lg text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
           <Icon className="h-7 w-7" aria-hidden />

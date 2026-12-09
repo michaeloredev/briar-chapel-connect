@@ -82,7 +82,7 @@ export default async function Home() {
   const latestNews = newsClient ? (await loadNewsFeed(newsClient, { limit: NEWS_PREVIEW_LIMIT })).posts : null;
 
   return (
-    <div className="flex flex-col flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex flex-col flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <main className="flex-1">
         {/* Hero */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 grid gap-12 lg:grid-cols-2 items-center">

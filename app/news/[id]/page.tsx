@@ -25,7 +25,7 @@ export default async function NewsPostPage({ params }: PageProps) {
   const isAdmin = hasRole(role, 'admin');
 
   return (
-    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <SetBreadcrumbTitle value={`${newsCategory(post.category).label} post`} />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <NewsPostCard post={post} canDelete={post.user_id === userId || isAdmin} canPin={isAdmin} linkToPost={false} />
