@@ -24,7 +24,7 @@ export default function NewsPostCard({ post, canDelete, canPin, linkToPost = tru
   return (
     <article
       className={`rounded-2xl border bg-surface p-5 shadow-sm dark:bg-slate-800 ${
-        post.pinned_at ? 'border-blue-300 dark:border-blue-700' : 'border-slate-200 dark:border-slate-700'
+        post.pinned_at ? 'border-brand-300 dark:border-brand-700' : 'border-slate-200 dark:border-slate-700'
       }`}
     >
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -32,7 +32,7 @@ export default function NewsPostCard({ post, canDelete, canPin, linkToPost = tru
         <span className="text-sm text-slate-500 dark:text-slate-400">{formatPostTime(post.created_at)}</span>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${category.chip}`}>{category.label}</span>
         {post.pinned_at ? (
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
             <Pin className="h-3.5 w-3.5" aria-hidden />
             Pinned
           </span>
@@ -58,7 +58,7 @@ export default function NewsPostCard({ post, canDelete, canPin, linkToPost = tru
       {linkToPost ? (
         <Link
           href={`/news/${post.id}`}
-          className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 -mx-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-slate-700"
+          className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 -mx-2 text-sm font-semibold text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-slate-700"
         >
           <MessageCircle className="h-4 w-4" aria-hidden />
           {replies}

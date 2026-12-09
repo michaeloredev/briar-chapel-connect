@@ -45,7 +45,7 @@ export default function EventList({
               // above it (relative z-10) to stay clickable on their own.
               <li
                 key={e.id}
-                className="group relative flex gap-4 rounded-xl border border-slate-200 dark:border-slate-700 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/60 dark:hover:border-blue-700 dark:hover:bg-slate-700/50 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-500"
+                className="group relative flex gap-4 rounded-xl border border-slate-200 dark:border-slate-700 p-4 transition-colors hover:border-brand-300 hover:bg-brand-50/60 dark:hover:border-brand-700 dark:hover:bg-slate-700/50 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-brand-500"
               >
                 <DateTile iso={e.date} category={e.category} />
                 <div className="min-w-0 flex-1">
@@ -53,7 +53,7 @@ export default function EventList({
                     <Link
                       href={`/events/${e.id}`}
                       className={[
-                        'font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400 focus:outline-none after:absolute after:inset-0 after:rounded-xl',
+                        'font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-400 focus:outline-none after:absolute after:inset-0 after:rounded-xl',
                         cancelled
                           ? 'text-slate-500 dark:text-slate-400 line-through'
                           : 'text-slate-900 dark:text-white',

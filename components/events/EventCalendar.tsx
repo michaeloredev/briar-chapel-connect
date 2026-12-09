@@ -100,14 +100,14 @@ export default function EventCalendar({
           <button
             type="button"
             onClick={goToToday}
-            className="mr-1 rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="mr-1 rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Today
           </button>
           <button
             type="button"
             onClick={() => goToMonth(-1)}
-            className="p-2 rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="p-2 rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700"
             aria-label="Previous month"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden />
@@ -115,7 +115,7 @@ export default function EventCalendar({
           <button
             type="button"
             onClick={() => goToMonth(1)}
-            className="p-2 rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="p-2 rounded-full text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-700"
             aria-label="Next month"
           >
             <ChevronRight className="w-5 h-5" aria-hidden />
@@ -148,11 +148,11 @@ export default function EventCalendar({
                   type="button"
                   onClick={() => onSelect(d)}
                   className={[
-                    'h-9 w-9 rounded-full text-sm flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-blue-500',
+                    'h-9 w-9 rounded-full text-sm flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-brand-500',
                     isSelected
-                      ? 'bg-blue-600 font-semibold text-white'
+                      ? 'bg-brand-600 font-semibold text-white'
                       : isToday
-                        ? 'font-semibold text-blue-600 ring-1 ring-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:ring-blue-400 dark:hover:bg-slate-700'
+                        ? 'font-semibold text-brand-600 ring-1 ring-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:ring-brand-400 dark:hover:bg-slate-700'
                         : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700',
                   ].join(' ')}
                   aria-current={isToday ? 'date' : undefined}

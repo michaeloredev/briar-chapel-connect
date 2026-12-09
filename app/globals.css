@@ -23,6 +23,37 @@
   --foreground: #ededed;
 }
 
+/* ── Site colors ────────────────────────────────────────────────────────────
+   The accent color (buttons, links, active tabs, focus rings) is `brand`. Every
+   bg-brand-*, text-brand-*, border-brand-* and ring-brand-* class in the app
+   reads these, so changing the site's accent color means editing only this
+   block, and the dev server shows it everywhere at once.
+
+   To try a new color: generate a 50-950 scale from one color at
+   https://uicolors.app or https://www.tints.dev (pick "Tailwind" output), and
+   paste the values over these. Hex works as well as oklch, e.g. #2563eb.
+   500-600 is the main button color; 50-100 are light tints for backgrounds;
+   300-400 are what dark mode uses for text and links.
+
+   These start as Tailwind's own blue, so nothing looks different yet.
+   Neutrals (slate) and status colors (red for errors, amber for warnings)
+   stay Tailwind's, as do category colors that are deliberately different
+   hues: event, group-type and news category tags, the home page section
+   tiles, service icons, and role badges. */
+@theme {
+  --color-brand-50: oklch(97% 0.014 254.604);
+  --color-brand-100: oklch(93.2% 0.032 255.585);
+  --color-brand-200: oklch(88.2% 0.059 254.128);
+  --color-brand-300: oklch(80.9% 0.105 251.813);
+  --color-brand-400: oklch(70.7% 0.165 254.624);
+  --color-brand-500: oklch(62.3% 0.214 259.815);
+  --color-brand-600: oklch(54.6% 0.245 262.881);
+  --color-brand-700: oklch(48.8% 0.243 264.376);
+  --color-brand-800: oklch(42.4% 0.199 265.638);
+  --color-brand-900: oklch(37.9% 0.146 265.522);
+  --color-brand-950: oklch(28.2% 0.091 267.935);
+}
+
 /* Light-mode surfaces, toned down from pure white so day mode is easier on
    the eyes. Dark mode never sees these: every use is paired with a dark:
    class. Change the look of light mode here, not in the components. */

@@ -139,7 +139,7 @@ export default function CommentThread({ entityType, entityId, className = '', ca
         </SignedIn>
         <SignedOut>
           <SignInButton mode="modal">
-            <button className="text-sm text-blue-600 hover:underline dark:text-blue-400">
+            <button className="text-sm text-brand-600 hover:underline dark:text-brand-400">
               Sign in to comment
             </button>
           </SignInButton>

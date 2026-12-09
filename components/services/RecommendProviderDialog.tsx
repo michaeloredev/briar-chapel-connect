@@ -16,10 +16,10 @@ export type RecommendProviderDialogProps = {
 };
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100';
+  'mt-1 w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100';
 const labelClass = 'block text-sm font-medium text-slate-700 dark:text-slate-300';
 const buttonClass =
-  'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
+  'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 
 /**
  * "Recommend a provider": any signed-in member suggests a provider, which a
@@ -121,7 +121,7 @@ export default function RecommendProviderDialog({ signedIn, sectionSlug = '', se
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="rounded-md p-1 text-slate-500 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-400 dark:hover:text-slate-200"
+                className="rounded-md p-1 text-slate-500 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -137,7 +137,7 @@ export default function RecommendProviderDialog({ signedIn, sectionSlug = '', se
                 <button
                   type="button"
                   onClick={close}
-                  className="mt-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 >
                   Done
                 </button>
@@ -207,7 +207,7 @@ export default function RecommendProviderDialog({ signedIn, sectionSlug = '', se
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                    className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   >
                     {saving ? 'Sending…' : 'Send recommendation'}
                   </button>

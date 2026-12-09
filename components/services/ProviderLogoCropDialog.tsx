@@ -68,7 +68,7 @@ export function ProviderLogoCropDialog({
           </h2>
           <button
             type="button"
-            className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
             onClick={() => !applying && onCancel()}
             aria-label="Close crop dialog"
           >
@@ -106,7 +106,7 @@ export function ProviderLogoCropDialog({
               step={0.02}
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
-              className="mt-1 block w-full accent-blue-600"
+              className="mt-1 block w-full accent-brand-600"
             />
           </div>
         </div>
@@ -126,7 +126,7 @@ export function ProviderLogoCropDialog({
           </button>
           <button
             type="button"
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+            className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
             onClick={() => void handleApply()}
             disabled={applying}
           >

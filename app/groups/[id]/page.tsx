@@ -286,7 +286,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
                   </span>
                 ) : null}
                 {isMember ? (
-                  <span className="rounded-full border border-blue-400 px-2.5 py-0.5 text-xs font-medium text-blue-500 dark:text-blue-400">
+                  <span className="rounded-full border border-brand-400 px-2.5 py-0.5 text-xs font-medium text-brand-500 dark:text-brand-400">
                     {isOwner ? 'Owner' : 'Member'}
                   </span>
                 ) : null}
@@ -366,7 +366,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
         {/* Private group: ask to join */}
         {!isMember && !isPending && group.is_private ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-blue-50 px-6 py-4 dark:bg-slate-800">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-50 px-6 py-4 dark:bg-slate-800">
             <p className="text-slate-700 dark:text-slate-200">
               <SignedOut>This is a private group. Sign in to ask to join.</SignedOut>
               <SignedIn>
@@ -377,7 +377,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
             </p>
             <SignedOut>
               <SignInButton mode="modal">
-                <button className="rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
                   Sign in
                 </button>
               </SignInButton>
@@ -390,14 +390,14 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
         {/* Join prompt for anyone who can read but not take part */}
         {!isMember && !isPending && !group.is_private ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-blue-50 px-6 py-4 dark:bg-slate-800">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-50 px-6 py-4 dark:bg-slate-800">
             <p className="text-slate-700 dark:text-slate-200">
               <SignedOut>Sign in and join this group to comment, vote and sign up.</SignedOut>
               <SignedIn>Join this group to comment, vote and sign up.</SignedIn>
             </p>
             <SignedOut>
               <SignInButton mode="modal">
-                <button className="rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
                   Sign in
                 </button>
               </SignInButton>

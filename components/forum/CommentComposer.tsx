@@ -92,7 +92,7 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
           onChange={(e) => setValue(e.target.value)}
           placeholder={placeholder}
           rows={3}
-          className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
           disabled={disabled || submitting}
         />
         {error ? <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p> : null}
@@ -111,7 +111,7 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
                   <button
                     type="button"
                     onClick={() => removePhoto(i)}
-                    className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     aria-label={`Remove photo ${i + 1}`}
                   >
                     <X className="h-3.5 w-3.5" aria-hidden />
@@ -152,7 +152,7 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
         <div className="mt-2 flex items-center justify-end">
           <button
             type="submit"
-            className="px-3 py-1.5 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+            className="px-3 py-1.5 rounded-md bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
             disabled={disabled || submitting || uploading || !value.trim()}
           >
             {submitting || uploading ? 'Posting…' : 'Post'}

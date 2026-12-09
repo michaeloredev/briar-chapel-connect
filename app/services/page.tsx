@@ -39,7 +39,7 @@ export default async function ServicesPage() {
             >
               <div className="mb-3 flex items-baseline justify-between gap-3">
                 <h2 id={`section-${section.slug}`} className="text-lg font-semibold text-slate-900 dark:text-white">
-                  <Link href={`/services/${section.slug}`} className="hover:text-blue-700 dark:hover:text-blue-300">
+                  <Link href={`/services/${section.slug}`} className="hover:text-brand-700 dark:hover:text-brand-300">
                     {section.title}
                   </Link>
                 </h2>
@@ -55,7 +55,7 @@ export default async function ServicesPage() {
                     <li key={item.slug}>
                       <Link
                         href={`/services/${section.slug}/${item.slug}`}
-                        className="group flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-blue-500 dark:hover:bg-slate-700/50"
+                        className="group flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-brand-500 dark:hover:bg-slate-700/50"
                       >
                         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${item.colorClasses.bg}`}>
                           <item.icon className={`h-4 w-4 ${item.colorClasses.icon}`} aria-hidden />
@@ -82,7 +82,7 @@ export default async function ServicesPage() {
 
               <Link
                 href={`/services/${section.slug}`}
-                className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
               >
                 See the whole section
                 <ChevronRight className="h-4 w-4" aria-hidden />

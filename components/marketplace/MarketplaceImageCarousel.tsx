@@ -33,7 +33,7 @@ export default function MarketplaceImageCarousel({ images, alt, className = '' }
       <div
         className={[
           'aspect-square bg-slate-100 dark:bg-slate-900 overflow-hidden rounded-xl',
-          framed ? 'ring-2 ring-blue-500' : '',
+          framed ? 'ring-2 ring-brand-500' : '',
         ].join(' ')}
         onClick={() => setFramed((v) => !v)}
         role="button"
@@ -78,7 +78,7 @@ export default function MarketplaceImageCarousel({ images, alt, className = '' }
                 className={[
                   'shrink-0 rounded-md overflow-hidden border',
                   i === index
-                    ? 'border-blue-500 ring-2 ring-blue-500'
+                    ? 'border-brand-500 ring-2 ring-brand-500'
                     : 'border-slate-200 dark:border-slate-700',
                 ].join(' ')}
                 aria-label={`View image ${i + 1}`}
