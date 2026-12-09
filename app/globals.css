@@ -23,6 +23,27 @@
   --foreground: #eef2f6;
 }
 
+/* Clerk's sign-in, sign-up and account screens read these through the
+   appearance prop in app/layout.tsx, so they follow the theme toggle. */
+:root {
+  --auth-primary: #2b5c8a;
+  --auth-primary-fg: #ffffff;
+  --auth-bg: #f8fbff;
+  --auth-fg: #13294b;
+  --auth-muted-fg: #44566c;
+  --auth-input: #ffffff;
+  --auth-neutral: #13294b;
+}
+:root.dark {
+  --auth-primary: #bcd6f0;
+  --auth-primary-fg: #13294b;
+  --auth-bg: #1a3560;
+  --auth-fg: #eef2f6;
+  --auth-muted-fg: #bccbdf;
+  --auth-input: #13294b;
+  --auth-neutral: #eef2f6;
+}
+
 /* ── Site colors: "All blue" ───────────────────────────────────────────────
    One hue, no second accent. The design lives in the "Briar Chapel Connect
    redesign" canvas, whose style sheet lists every color below.

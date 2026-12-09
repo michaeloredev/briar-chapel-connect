@@ -29,6 +29,22 @@ export const metadata: Metadata = {
     "Find local services, buy and sell items, discover community events in Briar Chapel",
 };
 
+/** Site colors and fonts for Clerk's screens; the --auth-* values switch with the theme (globals.css). */
+const CLERK_APPEARANCE = {
+  variables: {
+    colorPrimary: 'var(--auth-primary)',
+    colorPrimaryForeground: 'var(--auth-primary-fg)',
+    colorBackground: 'var(--auth-bg)',
+    colorForeground: 'var(--auth-fg)',
+    colorMutedForeground: 'var(--auth-muted-fg)',
+    colorInput: 'var(--auth-input)',
+    colorInputForeground: 'var(--auth-fg)',
+    colorNeutral: 'var(--auth-neutral)',
+    fontFamily: 'var(--font-atkinson), system-ui, sans-serif',
+    borderRadius: '0.75rem',
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,6 +57,7 @@ export default function RootLayout({
       signUpUrl={process.env.NEXT_PUBLIC_CLERK_SIGN_UP_URL}
       signInFallbackRedirectUrl={process.env.NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL}
       signUpFallbackRedirectUrl={process.env.NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL}
+      appearance={CLERK_APPEARANCE}
     >
       <html lang="en" suppressHydrationWarning>
         <head>
