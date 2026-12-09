@@ -23,7 +23,7 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="Local Services"
+        title="Local services"
         description="Discover trusted providers in your neighborhood."
         actions={<RecommendProviderDialog signedIn={Boolean(userId)} />}
       />

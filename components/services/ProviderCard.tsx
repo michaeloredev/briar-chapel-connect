@@ -28,6 +28,15 @@ async function readFailedResponse(res: Response, fallback: string): Promise<stri
   }
 }
 
+/** "maidpro.com" for "https://www.maidpro.com/chapelhill": enough to recognize, short enough to fit. */
+function websiteHost(website: string): string {
+  try {
+    return new URL(website.startsWith('http') ? website : `https://${website}`).hostname.replace(/^www\./, '');
+  } catch {
+    return website;
+  }
+}
+
 export type ProviderCardProps = {
   id: string;
   name: string;
@@ -175,7 +184,7 @@ export function ProviderCard({
     <img
       src={imageUrl}
       alt={`${name} logo`}
-      className="h-20 w-20 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
+      className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-slate-100 object-cover dark:border-slate-700 dark:bg-slate-800"
       width={80}
       height={80}
     />
@@ -183,13 +192,21 @@ export function ProviderCard({
 
   const titleSummaryRating = (
     <>
-      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{name}</h3>
+      <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">{name}</h3>
       {summary || details ? (
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{summary ?? details}</p>
+        <p className="mt-1 max-w-prose text-[15px] text-slate-700 dark:text-slate-300">{summary ?? details}</p>
       ) : null}
       <div className="mt-2 flex items-center gap-2">
-        <StarRating value={displayRating} size="sm" showValue />
-        <span className="text-xs text-slate-500">({displayReviewCount})</span>
+        {displayReviewCount ? (
+          <>
+            <StarRating value={displayRating} size="sm" showValue />
+            <span className="text-sm text-slate-600 dark:text-slate-400">
+              {displayReviewCount === 1 ? '1 review' : `${displayReviewCount} reviews`}
+            </span>
+          </>
+        ) : (
+          <span className="text-sm text-slate-600 dark:text-slate-400">No reviews yet</span>
+        )}
       </div>
     </>
   );
@@ -206,7 +223,7 @@ export function ProviderCard({
   const websitePhoneBlock =
     website || phone ? (
       <div
-        className="flex min-w-0 flex-col gap-2 text-sm text-slate-700 dark:text-slate-300"
+        className="flex min-w-0 flex-col gap-1 text-[15px] text-slate-700 md:items-end dark:text-slate-300"
         onClick={(e) => e.stopPropagation()}
       >
         {website ? (
@@ -214,10 +231,10 @@ export function ProviderCard({
             href={website.startsWith('http') ? website : `https://${website}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-brand-600 hover:underline dark:text-brand-300"
-            title="Website"
+            className="font-semibold text-brand-600 hover:underline dark:text-brand-300"
+            title={website}
           >
-            {website}
+            {websiteHost(website)}
           </a>
         ) : null}
         {phone ? (
@@ -231,7 +248,7 @@ export function ProviderCard({
   return (
     <>
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-700 p-6 bg-surface dark:bg-slate-800 hover:bg-surface-muted dark:hover:bg-slate-800/80 cursor-pointer ${className}`}
+      className={`cursor-pointer rounded-2xl border border-slate-200 bg-surface p-5 transition-colors hover:border-brand-300 sm:p-6 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-500 ${className}`}
       role="button"
       onClick={openDetails}
     >
@@ -285,7 +302,7 @@ export function ProviderCard({
               <img
                 src={imageUrl}
                 alt={`${name} logo`}
-                className="h-20 w-20 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
+                className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-slate-100 object-cover dark:border-slate-700 dark:bg-slate-800"
                 width={56}
                 height={56}
               />
