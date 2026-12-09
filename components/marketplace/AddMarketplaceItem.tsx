@@ -9,12 +9,20 @@ import { MARKETPLACE_CATEGORIES } from '@/lib/data/marketplace-categories';
 import { errorMessage, responseError } from '@/lib/utils/errors';
 import type { Database } from '@/lib/supabase/types';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
+import { clearNewParam } from '@/lib/utils/new-param';
 
 type Condition = Database['public']['Tables']['marketplace_items']['Row']['condition'];
 
-export function AddMarketplaceItemButton({ className = '' }: { className?: string }) {
+export function AddMarketplaceItemButton({
+  className = '',
+  defaultOpen = false,
+}: {
+  className?: string;
+  /** Start with the form open: the page was reached from the header's Post menu. */
+  defaultOpen?: boolean;
+}) {
   const router = useRouter();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(defaultOpen);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -57,6 +65,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
   function closeModal() {
     revokeCropUrl();
     setOpen(false);
+    clearNewParam();
   }
 
   async function onSubmit(e: React.FormEvent) {

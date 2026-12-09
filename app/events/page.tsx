@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: 'Discover community events in Briar Chapel',
 };
 
-type SearchParams = Promise<{ date?: string; month?: string }>;
+type SearchParams = Promise<{ date?: string; month?: string; new?: string }>;
 
 /** First day (YYYY-MM-DD) of the month `delta` months from `ym`. */
 function monthStart(ym: string, delta: number): string {
@@ -25,7 +25,8 @@ function monthStart(ym: string, delta: number): string {
 }
 
 export default async function EventsPage({ searchParams }: { searchParams: SearchParams }) {
-  const { date, month } = await searchParams;
+  const { date, month, new: newParam } = await searchParams;
+  const openNew = newParam === '1';
 
   // The URL is the single source of truth for both the selected day and the
   // month on screen, so the calendar and the list can never disagree. With
@@ -83,7 +84,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
           actions={
             <SignedIn>
               <RoleGate minimum="admin">
-                <EventFormDialog />
+                <EventFormDialog defaultOpen={openNew} />
               </RoleGate>
             </SignedIn>
           }

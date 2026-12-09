@@ -20,10 +20,12 @@ type SearchParams = Promise<{
   condition?: 'new' | 'like_new' | 'good' | 'fair' | 'poor';
   min?: string;
   max?: string;
+  /** Set by the header's Post menu: open the listing form. */
+  new?: string;
 }>;
 
 export default async function MarketplacePage({ searchParams }: { searchParams: SearchParams }) {
-  const { q = '', category = '', condition = '', min = '', max = '' } = await searchParams;
+  const { q = '', category = '', condition = '', min = '', max = '', new: newParam } = await searchParams;
 
   const supabase = await createClient();
   type Row = Database['public']['Tables']['marketplace_items']['Row'];
@@ -68,7 +70,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           actions={
             <>
               <SignedIn>
-                <AddMarketplaceItemButton />
+                <AddMarketplaceItemButton defaultOpen={newParam === '1'} />
               </SignedIn>
               <SignedOut>
                 <SignInButton mode="modal">

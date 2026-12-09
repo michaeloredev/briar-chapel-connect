@@ -12,10 +12,21 @@ import {
 } from '@/lib/data/news-categories';
 import { errorMessage, responseError } from '@/lib/utils/errors';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
+import { clearNewParam } from '@/lib/utils/new-param';
 
-/** Posting form at the top of the feed. */
-export default function NewsComposer() {
+/**
+ * Posting form at the top of the feed. `focusOnMount` (the page was reached
+ * from the header's Post menu) puts the cursor in the text box.
+ */
+export default function NewsComposer({ focusOnMount = false }: { focusOnMount?: boolean }) {
   const router = useRouter();
+  const textRef = React.useRef<HTMLTextAreaElement>(null);
+
+  React.useEffect(() => {
+    if (!focusOnMount) return;
+    textRef.current?.focus();
+    clearNewParam();
+  }, [focusOnMount]);
   const [content, setContent] = React.useState('');
   const [category, setCategory] = React.useState<NewsCategory>('chatter');
   const [photos, setPhotos] = React.useState<File[]>([]);
@@ -89,6 +100,7 @@ export default function NewsComposer() {
           Your post
         </label>
         <textarea
+          ref={textRef}
           id="news-content"
           value={content}
           onChange={(e) => setContent(e.target.value)}

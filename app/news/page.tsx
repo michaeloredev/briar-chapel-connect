@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const FEED_LIMIT = 50;
 
-type SearchParams = Promise<{ category?: string; before?: string }>;
+type SearchParams = Promise<{ category?: string; before?: string; new?: string }>;
 
 /** Builds a feed URL, keeping the category filter. */
 function feedHref(category: string | undefined, before?: string): string {
@@ -34,7 +34,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
   const supabase = await newsReader();
   if (!userId || !supabase) redirect('/sign-in');
 
-  const { category = '', before: rawBefore = '' } = await searchParams;
+  const { category = '', before: rawBefore = '', new: newParam } = await searchParams;
   const filter = isNewsCategory(category) ? category : undefined;
   // Only a real timestamp is passed on; anything else shows the first page.
   const before = rawBefore && !Number.isNaN(Date.parse(rawBefore)) ? new Date(rawBefore).toISOString() : undefined;
@@ -56,7 +56,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <PageHeader title="News" description="What neighbors are talking about. Only signed-in members can see this page." />
 
-        <NewsComposer />
+        <NewsComposer focusOnMount={newParam === '1'} />
 
         <nav aria-label="Filter by category" className="mt-8 flex flex-wrap gap-2">
           <Link href={feedHref(undefined)} className={chip(!filter)} aria-current={!filter ? 'page' : undefined}>

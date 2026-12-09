@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUp, LifeBuoy } from 'lucide-react';
+import LogoMark from '@/components/layout/LogoMark';
 
 /**
  * The site footer, on every page via the root layout. "Back to top" links to
@@ -8,11 +9,14 @@ import { ArrowUp, LifeBuoy } from 'lucide-react';
  */
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-surface/60 dark:border-slate-700 dark:bg-slate-900/60">
+    <footer className="border-t border-slate-200 bg-surface/60 dark:border-slate-700 dark:bg-slate-950/40">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-1">
-          <span className="font-bold text-slate-900 dark:text-white">Briar Chapel Connect</span>
-          <span className="text-sm text-slate-600 dark:text-slate-400">© 2026 · Made by neighbors, for neighbors.</span>
+        <div className="flex flex-col gap-1.5">
+          <span className="flex items-center gap-2 font-display font-bold text-slate-900 dark:text-white">
+            <LogoMark className="h-6 w-6" />
+            Briar Chapel Connect
+          </span>
+          <span className="text-sm text-slate-600 dark:text-slate-400">Made by neighbors, for neighbors. © 2026</span>
           <nav aria-label="Legal" className="flex gap-4 text-sm">
             <Link href="/privacy" className="text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-white">
               Privacy

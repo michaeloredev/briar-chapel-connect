@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { EVENT_CATEGORIES, getCategoryMeta } from '@/lib/data/event-categories';
 import { fromDateTimeLocalValue, toDateTimeLocalValue } from '@/lib/utils/date';
 import { errorMessage } from '@/lib/utils/errors';
+import { clearNewParam } from '@/lib/utils/new-param';
 
 /**
  * Moving the start of an event should carry its end along, the way a calendar
@@ -76,6 +77,8 @@ type Props = {
    * a PATCH for this row instead of creating a new event.
    */
   event?: EditableEvent;
+  /** Start with the dialog open: the page was reached from the header's Post menu. */
+  defaultOpen?: boolean;
 };
 
 export default function EventFormDialog({
@@ -86,12 +89,13 @@ export default function EventFormDialog({
   fixedCategory,
   groupId,
   event,
+  defaultOpen = false,
 }: Props) {
   const isEdit = Boolean(event);
   const label = buttonLabel ?? (isEdit ? 'Edit' : 'Add Event');
   const heading = dialogTitle ?? (isEdit ? 'Edit Event' : 'Create Event');
   const router = useRouter();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(defaultOpen);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -131,7 +135,9 @@ export default function EventFormDialog({
   }
 
   function closeDialog() {
-    if (!loading) setOpen(false);
+    if (loading) return;
+    setOpen(false);
+    clearNewParam();
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -183,6 +189,7 @@ export default function EventFormDialog({
       }
       if (!isEdit) resetForm();
       setOpen(false);
+      clearNewParam();
       router.refresh();
     } catch (err) {
       setError(errorMessage(err, 'Something went wrong'));
