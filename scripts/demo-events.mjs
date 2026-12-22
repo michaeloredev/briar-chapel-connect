@@ -80,8 +80,15 @@ const SAMPLES = [
   [27, '18:30', '20:00', 'group', 'Book club: January pick', 'Clubhouse library', 'Second meeting of the season.'],
 ];
 
+// Group-category samples are attached to the existing groups in turn, so
+// group cards and pages have a next event to show.
+const { data: groups } = await supabase.from('groups').select('id').eq('status', 'active').order('created_at');
+let nextGroup = 0;
+const groupFor = (category) => (category === 'group' && groups?.length ? groups[nextGroup++ % groups.length].id : null);
+
 const rows = SAMPLES.map(([day, start, end, category, title, location, description, status]) => ({
   user_id: DEMO_OWNER,
+  group_id: groupFor(category),
   title,
   description,
   category,
