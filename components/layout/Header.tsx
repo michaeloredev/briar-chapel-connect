@@ -55,17 +55,17 @@ export function Header() {
           </Link>
           <div className="flex items-center gap-6">
             <div className="hidden md:flex gap-6">
-              {NAV_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
-                  {link.label}
-                </Link>
-              ))}
-              {/* News is members-only, so signed-out visitors don't see the link. */}
+              {/* News leads the nav. It is members-only, so signed-out visitors don't see the link. */}
               <SignedIn>
                 <Link href="/news" className={navLinkClass(isActive('/news'))}>
                   News
                 </Link>
               </SignedIn>
+              {NAV_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
+                  {link.label}
+                </Link>
+              ))}
               <RoleGate minimum="superadmin">
                 <Link href="/members" className={navLinkClass(isActive('/members'))}>
                   Members
@@ -107,16 +107,16 @@ export function Header() {
             <Link href="/" onClick={closeMenu} className={mobileLinkClass(pathname === '/')}>
               Home
             </Link>
-            {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} onClick={closeMenu} className={mobileLinkClass(isActive(link.href))}>
-                {link.label}
-              </Link>
-            ))}
             <SignedIn>
               <Link href="/news" onClick={closeMenu} className={mobileLinkClass(isActive('/news'))}>
                 News
               </Link>
             </SignedIn>
+            {NAV_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} onClick={closeMenu} className={mobileLinkClass(isActive(link.href))}>
+                {link.label}
+              </Link>
+            ))}
             <RoleGate minimum="superadmin">
               <Link href="/members" onClick={closeMenu} className={mobileLinkClass(isActive('/members'))}>
                 Members
