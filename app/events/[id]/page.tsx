@@ -51,22 +51,22 @@ export default async function EventDetailPage({ params }: PageProps) {
   const isCancelled = event.status === 'cancelled';
 
   return (
-    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <SetBreadcrumbTitle value={event.title} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={['text-xs px-2 py-0.5 rounded-full', meta.badgeClasses].join(' ')}>
+              <span className={['rounded-full px-2.5 py-0.5 text-[13px]', meta.badgeClasses].join(' ')}>
                 {meta.label}
               </span>
               {isCancelled ? (
-                <span className="text-xs px-2 py-0.5 rounded-full border border-current bg-slate-100 font-medium text-red-600 dark:bg-slate-600 dark:text-red-400">
+                <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-[13px] font-semibold text-red-800 dark:bg-red-900/50 dark:text-red-200">
                   Cancelled
                 </span>
               ) : null}
             </div>
-            <h1 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white break-words">
+            <h1 className="mt-3 text-4xl font-bold tracking-tight break-words text-slate-900 sm:text-5xl dark:text-white">
               {event.title}
             </h1>
           </div>
@@ -99,37 +99,37 @@ export default async function EventDetailPage({ params }: PageProps) {
           </RoleGate>
         </div>
 
-        <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+        <dl className="mt-8 grid gap-6 border-y border-slate-200 py-6 sm:grid-cols-2 dark:border-slate-700">
           <div className="flex items-start gap-3">
-            <CalendarDays className="h-5 w-5 mt-0.5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />
+            <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />
             <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">When</dt>
-              <dd className="text-sm text-slate-900 dark:text-slate-100">
+              <dt className="text-sm text-slate-600 dark:text-slate-400">When</dt>
+              <dd className="text-[17px] text-slate-900 dark:text-white">
                 {formatDateRange(event.event_date, event.end_date)}
               </dd>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />
             <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Where</dt>
-              <dd className="text-sm text-slate-900 dark:text-slate-100">{event.location}</dd>
+              <dt className="text-sm text-slate-600 dark:text-slate-400">Where</dt>
+              <dd className="text-[17px] text-slate-900 dark:text-white">{event.location}</dd>
               {event.address ? (
-                <dd className="text-sm text-slate-600 dark:text-slate-300">{event.address}</dd>
+                <dd className="text-slate-600 dark:text-slate-300">{event.address}</dd>
               ) : null}
             </div>
           </div>
 
           {event.group_id ? (
             <div className="flex items-start gap-3">
-              <Users className="h-5 w-5 mt-0.5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />
+              <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />
               <div>
-                <dt className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Group</dt>
-                <dd className="text-sm">
+                <dt className="text-sm text-slate-600 dark:text-slate-400">Group</dt>
+                <dd className="text-[17px]">
                   <Link
                     href={`/groups/${event.group_id}`}
-                    className="text-blue-600 dark:text-blue-400 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                    className="text-brand-600 dark:text-brand-300 hover:underline focus:outline-none focus:ring-2 focus:ring-brand-500 rounded"
                   >
                     {groupTitle ?? 'View group'}
                   </Link>
@@ -140,12 +140,10 @@ export default async function EventDetailPage({ params }: PageProps) {
         </dl>
 
         {event.description ? (
-          <div className="mt-8 rounded-xl border border-slate-200 dark:border-slate-700 p-6 bg-surface dark:bg-slate-800">
-            <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{event.description}</p>
-          </div>
+          <p className="mt-8 max-w-prose text-lg whitespace-pre-wrap text-slate-800 dark:text-slate-200">{event.description}</p>
         ) : null}
 
-        <div className="mt-10">
+        <div className="mt-12">
           <CommentThread entityType="event" entityId={event.id} />
         </div>
       </div>

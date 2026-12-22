@@ -82,7 +82,7 @@ export default async function MembersGroupsPage() {
   };
 
   return (
-    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mb-6 sm:mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Groups</h1>
@@ -130,7 +130,7 @@ export default async function MembersGroupsPage() {
                       <td className="px-4 py-3">
                         <Link
                           href={`/groups/${g.id}`}
-                          className="font-medium text-slate-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-300"
+                          className="font-medium text-slate-900 hover:text-brand-700 dark:text-white dark:hover:text-brand-200"
                         >
                           {g.title}
                         </Link>
@@ -145,7 +145,7 @@ export default async function MembersGroupsPage() {
                             {owner.email && (
                               <a
                                 href={`mailto:${owner.email}`}
-                                className="text-xs text-slate-500 hover:text-blue-700 dark:text-slate-400 dark:hover:text-blue-300 truncate max-w-[220px] block"
+                                className="text-xs text-slate-500 hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-200 truncate max-w-[220px] block"
                               >
                                 {owner.email}
                               </a>

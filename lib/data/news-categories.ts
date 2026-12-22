@@ -7,22 +7,22 @@ export const NEWS_CATEGORIES: { value: NewsCategory; label: string; chip: string
   {
     value: 'news',
     label: 'News',
-    chip: 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
+    chip: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200',
   },
   {
     value: 'lost_found',
     label: 'Lost & Found',
-    chip: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',
+    chip: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
   },
   {
     value: 'safety',
     label: 'Safety',
-    chip: 'bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300',
+    chip: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200',
   },
   {
     value: 'recommendations',
     label: 'Recommendations',
-    chip: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300',
+    chip: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200',
   },
   {
     value: 'chatter',

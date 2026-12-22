@@ -3,7 +3,7 @@ export type EventListItem = {
   id: string;
   title: string;
   description: string;
-  /** ISO timestamp. Bucket into calendar days in the browser, never on the server. */
+  /** ISO timestamp. Bucket into days with eventDayKeys(), which works in Briar Chapel time on server and browser alike. */
   date: string;
   endDate: string | null;
   location: string;

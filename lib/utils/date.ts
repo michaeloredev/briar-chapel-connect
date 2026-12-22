@@ -64,6 +64,40 @@ export function addDays(ymd: string, days: number): string {
   return `${next.getUTCFullYear()}-${pad(next.getUTCMonth() + 1)}-${pad(next.getUTCDate())}`;
 }
 
+/** Day of the week for a YYYY-MM-DD key: 0 is Sunday, 6 is Saturday. */
+export function weekdayOf(ymd: string): number {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
+/** The Monday that starts the week holding `ymd` (weeks run Monday to Sunday). */
+export function weekStart(ymd: string): string {
+  return addDays(ymd, -((weekdayOf(ymd) + 6) % 7));
+}
+
+/** "Mon".."Sun" for a YYYY-MM-DD key. */
+export function shortWeekday(ymd: string): string {
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][weekdayOf(ymd)];
+}
+
+/** Day of the month for a YYYY-MM-DD key, without a leading zero. */
+export function dayOfMonth(ymd: string): number {
+  return Number(ymd.slice(8, 10));
+}
+
+/**
+ * The seven days from `startYMD` as a short range: "December 7 to 13", or
+ * "December 28 to January 3" across a month end.
+ */
+export function formatWeekRange(startYMD: string): string {
+  const endYMD = addDays(startYMD, 6);
+  const month = (ymd: string) =>
+    new Date(`${ymd}T12:00:00Z`).toLocaleDateString(SITE_LOCALE, { timeZone: 'UTC', month: 'long' });
+  const start = `${month(startYMD)} ${dayOfMonth(startYMD)}`;
+  const end = month(endYMD) === month(startYMD) ? `${dayOfMonth(endYMD)}` : `${month(endYMD)} ${dayOfMonth(endYMD)}`;
+  return `${start} to ${end}`;
+}
+
 /** The instant a Briar Chapel wall-clock time refers to. */
 function siteWallTimeToDate(y: number, m: number, d: number, hh: number, mm: number): Date {
   const guess = Date.UTC(y, m - 1, d, hh, mm);
@@ -155,21 +189,6 @@ export function formatDateRange(startISO: string, endISO: string | null): string
 export function formatTime(iso: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '' : timeFormatter.format(d);
-}
-
-const dateTileFormatter = new Intl.DateTimeFormat(SITE_LOCALE, {
-  timeZone: SITE_TIME_ZONE,
-  weekday: 'short',
-  day: 'numeric',
-});
-
-/** Short weekday and day of month ("Sat", "6") for a compact date tile, in Briar Chapel time. */
-export function formatDateTile(iso: string): { weekday: string; day: string } | null {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  const p: Record<string, string> = {};
-  for (const part of dateTileFormatter.formatToParts(d)) p[part.type] = part.value;
-  return { weekday: p.weekday, day: p.day };
 }
 
 /** "Wednesday, September 23" for a YYYY-MM-DD key. */

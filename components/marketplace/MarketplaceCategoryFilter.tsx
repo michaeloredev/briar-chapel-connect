@@ -1,6 +1,4 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { MARKETPLACE_CATEGORIES, marketplaceListHref } from '@/lib/data/marketplace-categories';
 
 type Props = {
@@ -11,41 +9,34 @@ type Props = {
   max?: string;
 };
 
-export default function MarketplaceCategoryFilter({
-  q = '',
-  category = '',
-  condition = '',
-  min = '',
-  max = '',
-}: Props) {
-  const router = useRouter();
-
+/**
+ * The categories as a row of chips. Each is a plain link that keeps the
+ * other filters, so it works without JavaScript and the back button steps
+ * through them.
+ */
+export default function MarketplaceCategoryFilter({ q = '', category = '', condition = '', min = '', max = '' }: Props) {
+  const options = [{ value: '', label: 'All' }, ...MARKETPLACE_CATEGORIES];
   return (
-    <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-      <span className="shrink-0 font-medium text-slate-700 dark:text-slate-200">Category</span>
-      <select
-        value={category}
-        onChange={(e) => {
-          router.push(
-            marketplaceListHref({
-              q,
-              category: e.target.value,
-              condition,
-              min,
-              max,
-            }),
-          );
-        }}
-        className="rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        aria-label="Filter by category"
-      >
-        <option value="">All types</option>
-        {MARKETPLACE_CATEGORIES.map((option) => (
-          <option key={option.value} value={option.value}>
+    <nav aria-label="Category" className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+      {options.map((option) => {
+        const active = option.value === category;
+        return (
+          <Link
+            key={option.value || 'all'}
+            href={marketplaceListHref({ q, category: option.value, condition, min, max })}
+            aria-current={active ? 'page' : undefined}
+            scroll={false}
+            className={[
+              'inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+              active
+                ? 'border-brand-600 bg-brand-600 font-semibold text-white dark:border-brand-200 dark:bg-brand-200 dark:text-slate-900'
+                : 'border-slate-200 bg-surface text-slate-800 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
+            ].join(' ')}
+          >
             {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

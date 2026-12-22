@@ -257,11 +257,11 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
   const members = memberCount ?? 0;
 
   return (
-    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <SetBreadcrumbTitle value={group.title} />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header */}
-        <section className="rounded-2xl border border-slate-200 bg-surface p-6 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-800">
+        <section className="border-b border-slate-200 pb-8 dark:border-slate-700">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             {group.image_url ? (
               <img
@@ -280,19 +280,19 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
               <div className="flex flex-wrap items-center gap-2">
                 <GroupTypePill type={group.type} className="px-2.5" />
                 {group.is_private ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-transparent bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[13px] font-medium text-slate-800 dark:bg-slate-700 dark:text-slate-100">
                     <Lock className="h-3 w-3" aria-hidden />
                     Private
                   </span>
                 ) : null}
                 {isMember ? (
-                  <span className="rounded-full border border-blue-400 px-2.5 py-0.5 text-xs font-medium text-blue-500 dark:text-blue-400">
+                  <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[13px] font-semibold text-brand-800 dark:bg-brand-900/60 dark:text-brand-200">
                     {isOwner ? 'Owner' : 'Member'}
                   </span>
                 ) : null}
               </div>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{group.title}</h1>
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
+              <h1 className="mt-3 text-4xl font-bold tracking-tight break-words text-slate-900 sm:text-5xl dark:text-white">{group.title}</h1>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-slate-600 dark:text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-4 w-4 text-slate-400" aria-hidden />
                   {group.location || 'Briar Chapel'}
@@ -303,7 +303,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
                 </span>
               </div>
               {group.description ? (
-                <p className="mt-4 whitespace-pre-wrap text-slate-700 dark:text-slate-300">{group.description}</p>
+                <p className="mt-5 max-w-prose text-lg whitespace-pre-wrap text-slate-800 dark:text-slate-200">{group.description}</p>
               ) : null}
             </div>
             <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
@@ -328,8 +328,8 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
                   {/* Events are still created by site admins only. */}
                   {isAdmin ? (
                     <EventFormDialog
-                      buttonLabel="Schedule Event"
-                      dialogTitle="Schedule Meetup"
+                      buttonLabel="Schedule a meetup"
+                      dialogTitle="Schedule a meetup"
                       defaultLocation={group.location ?? 'Briar Chapel'}
                       fixedCategory="group"
                       groupId={group.id}
@@ -352,7 +352,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
         </section>
 
         {isPending ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-6 py-4 dark:border-amber-900/60 dark:bg-amber-950/30">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 sm:px-6 dark:border-amber-800 dark:bg-amber-900/30">
             <p className="text-slate-700 dark:text-slate-200">
               {isSuperadmin
                 ? 'This group was proposed and is waiting for your review. Nobody else can see it yet.'
@@ -366,7 +366,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
         {/* Private group: ask to join */}
         {!isMember && !isPending && group.is_private ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-blue-50 px-6 py-4 dark:bg-slate-800">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-100/70 px-5 py-4 sm:px-6 dark:bg-slate-800">
             <p className="text-slate-700 dark:text-slate-200">
               <SignedOut>This is a private group. Sign in to ask to join.</SignedOut>
               <SignedIn>
@@ -377,7 +377,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
             </p>
             <SignedOut>
               <SignInButton mode="modal">
-                <button className="rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100">
                   Sign in
                 </button>
               </SignInButton>
@@ -390,14 +390,14 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
         {/* Join prompt for anyone who can read but not take part */}
         {!isMember && !isPending && !group.is_private ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-blue-50 px-6 py-4 dark:bg-slate-800">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-100/70 px-5 py-4 sm:px-6 dark:bg-slate-800">
             <p className="text-slate-700 dark:text-slate-200">
               <SignedOut>Sign in and join this group to comment, vote and sign up.</SignedOut>
               <SignedIn>Join this group to comment, vote and sign up.</SignedIn>
             </p>
             <SignedOut>
               <SignInButton mode="modal">
-                <button className="rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100">
                   Sign in
                 </button>
               </SignInButton>
@@ -414,7 +414,7 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
             <EmptyState icon={Lock} text="Only members can see this group's discussion, polls and sign-ups." />
           </div>
         ) : (
-        <div className="mt-8">
+        <div className="mt-10">
           <GroupTabs
             groupId={group.id}
             active={tab}
@@ -423,8 +423,9 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
 
           <div className="mt-6">
             {tab === 'discussion' ? (
-              <div className="rounded-2xl border border-slate-200 bg-surface p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+              <div>
                 <CommentThread
+                  heading={null}
                   entityType="group"
                   entityId={group.id}
                   canPost={isMember}
@@ -479,11 +480,6 @@ export default async function GroupDetailPage({ params, searchParams }: PageProp
   );
 }
 
-function EmptyState({ icon: Icon, text }: { icon: typeof Users; text: string }) {
-  return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-surface px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-800">
-      <Icon className="h-10 w-10 text-slate-400" aria-hidden />
-      <p className="max-w-md text-slate-600 dark:text-slate-300">{text}</p>
-    </div>
-  );
+function EmptyState({ text }: { icon?: typeof Users; text: string }) {
+  return <p className="max-w-prose border-t border-slate-200 pt-6 text-lg text-slate-600 dark:border-slate-700 dark:text-slate-300">{text}</p>;
 }

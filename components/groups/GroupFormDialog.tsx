@@ -26,7 +26,7 @@ export type EditableGroup = {
 const ICON_RESULTS = 48;
 
 const FIELD =
-  'mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500';
 
 /** Routes answer with `{ error }` JSON; surface that rather than the raw body. */
 async function readFailedResponse(res: Response, fallback: string): Promise<string> {
@@ -200,8 +200,8 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
         type="button"
         className={
           isEdit
-            ? `inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`
-            : `inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-white text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`
+            ? `inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`
+            : `inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`
         }
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
@@ -209,7 +209,7 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
         title={isEdit ? `Edit ${group!.title}` : proposal ? 'Propose a group' : 'Create group'}
       >
         {isEdit ? <Pencil className="h-3.5 w-3.5" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
-        {isEdit ? 'Edit' : proposal ? 'Propose a Group' : 'Create Group'}
+        {isEdit ? 'Edit' : proposal ? 'Propose a group' : 'Create a group'}
       </button>
 
       {open && (
@@ -224,10 +224,10 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
           />
           <div className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-700">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{isEdit ? 'Edit Group' : proposal ? 'Propose a Group' : 'Create Group'}</h2>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{isEdit ? 'Edit group' : proposal ? 'Propose a group' : 'Create a group'}</h2>
               <button
                 type="button"
-                className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 onClick={() => !loading && !imageToCrop && setOpen(false)}
                 aria-label="Close"
               >
@@ -237,7 +237,7 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
 
             <form onSubmit={onSubmit} className="px-5 py-4 space-y-4">
               {proposal && !isEdit ? (
-                <p className="rounded-lg bg-blue-50 px-3 py-2 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   A site superadmin reviews new groups before they appear to everyone. You&apos;ll be the group&apos;s owner.
                 </p>
               ) : null}
@@ -308,8 +308,8 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
                   aria-describedby="group-private-help"
                   onClick={() => setIsPrivate((v) => !v)}
                   className={[
-                    'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900',
-                    isPrivate ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-600',
+                    'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900',
+                    isPrivate ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-600',
                   ].join(' ')}
                 >
                   <span
@@ -343,7 +343,7 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
                     </span>
                   )}
                   <div className="flex flex-wrap items-center gap-2">
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-within:ring-2 focus-within:ring-blue-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-within:ring-2 focus-within:ring-brand-500 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800">
                       <ImagePlus className="h-4 w-4" aria-hidden />
                       {shownImage ? 'Change picture' : 'Upload picture'}
                       <input
@@ -404,8 +404,8 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
                         aria-label="Type default"
                         onClick={() => setIcon('')}
                         className={[
-                          'flex h-10 w-full items-center justify-center rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500',
-                          !chosenIcon ? `${tint.bg} border-blue-600 ring-1 ring-blue-600 dark:border-blue-400 dark:ring-blue-400` : 'border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800',
+                          'flex h-10 w-full items-center justify-center rounded-lg border focus:outline-none focus:ring-2 focus:ring-brand-500',
+                          !chosenIcon ? `${tint.bg} border-brand-600 ring-1 ring-brand-600 dark:border-brand-400 dark:ring-brand-400` : 'border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800',
                         ].join(' ')}
                       >
                         <TypeIcon className={['h-5 w-5', tint.color].join(' ')} aria-hidden />
@@ -423,9 +423,9 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
                           aria-label={iconLabel(name)}
                           onClick={() => setIcon(name)}
                           className={[
-                            'flex h-10 w-full items-center justify-center rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500',
+                            'flex h-10 w-full items-center justify-center rounded-lg border focus:outline-none focus:ring-2 focus:ring-brand-500',
                             selected
-                              ? `${tint.bg} border-blue-600 ring-1 ring-blue-600 dark:border-blue-400 dark:ring-blue-400`
+                              ? `${tint.bg} border-brand-600 ring-1 ring-brand-600 dark:border-brand-400 dark:ring-brand-400`
                               : 'border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800',
                           ].join(' ')}
                         >
@@ -463,7 +463,7 @@ export default function GroupFormDialog({ className = '', group, proposal = fals
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading || !!imageToCrop || !title.trim() || !description.trim()}
                 >
                   {loading ? 'Saving…' : 'Save'}

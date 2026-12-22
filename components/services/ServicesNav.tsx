@@ -30,7 +30,7 @@ export default function ServicesNav({ counts }: Props) {
     <span
       className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs tabular-nums ${
         active
-          ? 'bg-blue-600 text-white'
+          ? 'bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900'
           : n > 0
             ? 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
             : 'text-slate-400 dark:text-slate-500'
@@ -48,7 +48,7 @@ export default function ServicesNav({ counts }: Props) {
           aria-current={pathname === '/services' ? 'page' : undefined}
           className={`flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${
             pathname === '/services'
-              ? 'bg-blue-50 text-blue-700 dark:bg-slate-700 dark:text-blue-300'
+              ? 'bg-brand-50 text-brand-700 dark:bg-slate-700 dark:text-brand-300'
               : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700/60'
           }`}
         >
@@ -84,7 +84,7 @@ export default function ServicesNav({ counts }: Props) {
                     aria-current={inSection && !activeService ? 'page' : undefined}
                     className={`flex min-h-10 items-center rounded-md px-2 text-sm ${
                       inSection && !activeService
-                        ? 'bg-blue-50 font-medium text-blue-700 dark:bg-slate-700 dark:text-blue-300'
+                        ? 'bg-brand-50 font-medium text-brand-700 dark:bg-slate-700 dark:text-brand-300'
                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-white'
                     }`}
                   >
@@ -101,7 +101,7 @@ export default function ServicesNav({ counts }: Props) {
                         aria-current={active ? 'page' : undefined}
                         className={`flex min-h-10 items-center gap-2 rounded-md px-2 text-sm ${
                           active
-                            ? 'bg-blue-50 font-medium text-blue-700 dark:bg-slate-700 dark:text-blue-300'
+                            ? 'bg-brand-50 font-medium text-brand-700 dark:bg-slate-700 dark:text-brand-300'
                             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700/60 dark:hover:text-white'
                         }`}
                       >

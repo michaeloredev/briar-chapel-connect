@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { EVENT_CATEGORIES, getCategoryMeta } from '@/lib/data/event-categories';
 import { fromDateTimeLocalValue, toDateTimeLocalValue } from '@/lib/utils/date';
 import { errorMessage } from '@/lib/utils/errors';
+import { clearNewParam } from '@/lib/utils/new-param';
 
 /**
  * Moving the start of an event should carry its end along, the way a calendar
@@ -76,6 +77,8 @@ type Props = {
    * a PATCH for this row instead of creating a new event.
    */
   event?: EditableEvent;
+  /** Start with the dialog open: the page was reached from the header's Post menu. */
+  defaultOpen?: boolean;
 };
 
 export default function EventFormDialog({
@@ -86,12 +89,13 @@ export default function EventFormDialog({
   fixedCategory,
   groupId,
   event,
+  defaultOpen = false,
 }: Props) {
   const isEdit = Boolean(event);
-  const label = buttonLabel ?? (isEdit ? 'Edit' : 'Add Event');
-  const heading = dialogTitle ?? (isEdit ? 'Edit Event' : 'Create Event');
+  const label = buttonLabel ?? (isEdit ? 'Edit' : 'Add an event');
+  const heading = dialogTitle ?? (isEdit ? 'Edit event' : 'New event');
   const router = useRouter();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(defaultOpen);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -131,7 +135,9 @@ export default function EventFormDialog({
   }
 
   function closeDialog() {
-    if (!loading) setOpen(false);
+    if (loading) return;
+    setOpen(false);
+    clearNewParam();
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -183,6 +189,7 @@ export default function EventFormDialog({
       }
       if (!isEdit) resetForm();
       setOpen(false);
+      clearNewParam();
       router.refresh();
     } catch (err) {
       setError(errorMessage(err, 'Something went wrong'));
@@ -200,8 +207,8 @@ export default function EventFormDialog({
         type="button"
         className={
           isEdit
-            ? `inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`
-            : `inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-white text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`
+            ? `inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`
+            : `inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`
         }
         onClick={openDialog}
         aria-haspopup="dialog"
@@ -230,7 +237,7 @@ export default function EventFormDialog({
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{heading}</h2>
               <button
                 type="button"
-                className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 onClick={closeDialog}
                 aria-label="Close"
               >
@@ -247,7 +254,7 @@ export default function EventFormDialog({
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   placeholder="Event title"
                 />
               </div>
@@ -258,7 +265,7 @@ export default function EventFormDialog({
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   placeholder="What is happening?"
                 />
               </div>
@@ -277,7 +284,7 @@ export default function EventFormDialog({
                       setEnd((currentEnd) => shiftEndWithStart(start, nextStart, currentEnd));
                       setStart(nextStart);
                     }}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
                 <div>
@@ -287,7 +294,7 @@ export default function EventFormDialog({
                     value={end}
                     min={start || undefined}
                     onChange={(e) => setEnd(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
                 <div>
@@ -295,7 +302,7 @@ export default function EventFormDialog({
                   <input
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     placeholder="Neighborhood or venue"
                   />
                 </div>
@@ -307,7 +314,7 @@ export default function EventFormDialog({
                       <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                       >
                         {EVENT_CATEGORIES.map((c) => (
                           <option key={c.value} value={c.value}>
@@ -336,7 +343,7 @@ export default function EventFormDialog({
                     <select
                       value={status}
                       onChange={(e) => setStatus(e.target.value as typeof status)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       {STATUS_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>
@@ -353,7 +360,7 @@ export default function EventFormDialog({
                     <input
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                       placeholder="Street address"
                     />
                   </div>
@@ -373,7 +380,7 @@ export default function EventFormDialog({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading || !title.trim() || !start}
                 >
                   {loading ? 'Saving…' : 'Save'}

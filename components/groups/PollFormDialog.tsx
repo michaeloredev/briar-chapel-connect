@@ -9,7 +9,7 @@ import { groupRequest } from './request';
 import { errorMessage } from '@/lib/utils/errors';
 
 const FIELD =
-  'mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500';
 const LABEL = 'block text-sm font-medium text-slate-700 dark:text-slate-300';
 
 export default function PollFormDialog({ groupId }: { groupId: string }) {
@@ -81,7 +81,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
       >
         <BarChart3 className="h-4 w-4" aria-hidden />
         New poll
@@ -95,7 +95,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
               <h2 id="poll-form-title" className="text-lg font-semibold text-slate-900 dark:text-white">New poll</h2>
               <button
                 type="button"
-                className="rounded-md p-1 text-slate-500 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-400 dark:hover:text-slate-200"
+                className="rounded-md p-1 text-slate-500 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-400 dark:hover:text-slate-200"
                 onClick={() => !loading && setOpen(false)}
                 aria-label="Close"
               >
@@ -135,7 +135,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
                         <button
                           type="button"
                           onClick={() => setOptions((prev) => prev.filter((_, j) => j !== i))}
-                          className="rounded-lg px-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-800"
+                          className="rounded-lg px-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-400 dark:hover:bg-slate-800"
                           aria-label={`Remove option ${i + 1}`}
                         >
                           <X className="h-4 w-4" />
@@ -148,7 +148,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
                   <button
                     type="button"
                     onClick={() => setOptions((prev) => [...prev, ''])}
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
                   >
                     <Plus className="h-4 w-4" aria-hidden />
                     Add option
@@ -162,7 +162,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
                     type="checkbox"
                     checked={allowMultiple}
                     onChange={(e) => setAllowMultiple(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                   />
                   Let people pick more than one
                 </label>
@@ -171,7 +171,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
                     type="checkbox"
                     checked={allowMemberOptions}
                     onChange={(e) => setAllowMemberOptions(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                   />
                   Let members add their own options
                 </label>
@@ -203,7 +203,7 @@ export default function PollFormDialog({ groupId }: { groupId: string }) {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                  className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading}
                 >
                   {loading ? 'Creating…' : 'Create poll'}

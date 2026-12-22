@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { X } from 'lucide-react';
+import { ImagePlus, X } from 'lucide-react';
 import { ProviderLogoCropDialog } from '@/components/services/ProviderLogoCropDialog';
 import { SQUARE_IMAGE_SIZE } from '@/lib/images/cropImageToSquareWebp';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
@@ -92,10 +92,11 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
           onChange={(e) => setValue(e.target.value)}
           placeholder={placeholder}
           rows={3}
-          className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label={placeholder.replace('…', '')}
+          className="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
           disabled={disabled || submitting}
         />
-        {error ? <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p> : null}
+        {error ? <p className="mt-2 text-sm text-red-700 dark:text-red-300">{error}</p> : null}
         <div className="mt-2">
           {photoPreviews.length > 0 ? (
             <div className="mb-2 flex flex-wrap gap-2">
@@ -104,14 +105,14 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
                   <img
                     src={src}
                     alt={`Photo ${i + 1}`}
-                    className="h-20 w-20 rounded-md object-cover border border-slate-200 dark:border-slate-700"
+                    className="h-20 w-20 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
                     width={80}
                     height={80}
                   />
                   <button
                     type="button"
                     onClick={() => removePhoto(i)}
-                    className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     aria-label={`Remove photo ${i + 1}`}
                   >
                     <X className="h-3.5 w-3.5" aria-hidden />
@@ -120,39 +121,43 @@ export default function CommentComposer({ placeholder = 'Write a comment…', on
               ))}
             </div>
           ) : null}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            disabled={disabled || submitting || photos.length >= MAX_POST_PHOTOS || !!imageToCrop}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              if (photos.length >= MAX_POST_PHOTOS) {
-                setError(`You can add up to ${MAX_POST_PHOTOS} photos.`);
-                e.target.value = '';
-                return;
-              }
-              if (!file.type.startsWith('image/')) {
-                setError('Please choose an image file.');
-                e.target.value = '';
-                return;
-              }
-              setError(null);
-              setImageToCrop(URL.createObjectURL(file));
-            }}
-            className="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 disabled:opacity-50 dark:file:bg-slate-800 dark:file:text-slate-200 dark:hover:file:bg-slate-700"
-          />
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {photos.length >= MAX_POST_PHOTOS
-              ? `Maximum of ${MAX_POST_PHOTOS} photos added. Remove one to replace it.`
-              : `Add up to ${MAX_POST_PHOTOS} photos, one at a time. Choose a photo, then crop to a square. We save ${SQUARE_IMAGE_SIZE}×${SQUARE_IMAGE_SIZE} WebP (or PNG) for sharp thumbnails.`}
-          </p>
         </div>
-        <div className="mt-2 flex items-center justify-end">
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <label
+            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-within:ring-2 focus-within:ring-brand-500 dark:text-slate-200 dark:hover:bg-slate-800 ${
+              disabled || submitting || photos.length >= MAX_POST_PHOTOS ? 'pointer-events-none opacity-50' : ''
+            }`}
+          >
+            <ImagePlus className="h-4 w-4" aria-hidden />
+            Add photo
+            {photos.length ? ` (${photos.length} of ${MAX_POST_PHOTOS})` : ''}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              disabled={disabled || submitting || photos.length >= MAX_POST_PHOTOS || !!imageToCrop}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                if (photos.length >= MAX_POST_PHOTOS) {
+                  setError(`You can add up to ${MAX_POST_PHOTOS} photos.`);
+                  e.target.value = '';
+                  return;
+                }
+                if (!file.type.startsWith('image/')) {
+                  setError('Choose a JPEG, PNG or WebP image.');
+                  e.target.value = '';
+                  return;
+                }
+                setError(null);
+                setImageToCrop(URL.createObjectURL(file));
+              }}
+            />
+          </label>
           <button
             type="submit"
-            className="px-3 py-1.5 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+            className="ml-auto inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100"
             disabled={disabled || submitting || uploading || !value.trim()}
           >
             {submitting || uploading ? 'Posting…' : 'Post'}

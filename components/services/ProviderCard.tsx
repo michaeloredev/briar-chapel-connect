@@ -28,6 +28,15 @@ async function readFailedResponse(res: Response, fallback: string): Promise<stri
   }
 }
 
+/** "maidpro.com" for "https://www.maidpro.com/chapelhill": enough to recognize, short enough to fit. */
+function websiteHost(website: string): string {
+  try {
+    return new URL(website.startsWith('http') ? website : `https://${website}`).hostname.replace(/^www\./, '');
+  } catch {
+    return website;
+  }
+}
+
 export type ProviderCardProps = {
   id: string;
   name: string;
@@ -175,7 +184,7 @@ export function ProviderCard({
     <img
       src={imageUrl}
       alt={`${name} logo`}
-      className="h-20 w-20 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
+      className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-slate-100 object-cover dark:border-slate-700 dark:bg-slate-800"
       width={80}
       height={80}
     />
@@ -183,13 +192,21 @@ export function ProviderCard({
 
   const titleSummaryRating = (
     <>
-      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{name}</h3>
+      <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">{name}</h3>
       {summary || details ? (
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{summary ?? details}</p>
+        <p className="mt-1 max-w-prose text-[15px] text-slate-700 dark:text-slate-300">{summary ?? details}</p>
       ) : null}
       <div className="mt-2 flex items-center gap-2">
-        <StarRating value={displayRating} size="sm" showValue />
-        <span className="text-xs text-slate-500">({displayReviewCount})</span>
+        {displayReviewCount ? (
+          <>
+            <StarRating value={displayRating} size="sm" showValue />
+            <span className="text-sm text-slate-600 dark:text-slate-400">
+              {displayReviewCount === 1 ? '1 review' : `${displayReviewCount} reviews`}
+            </span>
+          </>
+        ) : (
+          <span className="text-sm text-slate-600 dark:text-slate-400">No reviews yet</span>
+        )}
       </div>
     </>
   );
@@ -206,7 +223,7 @@ export function ProviderCard({
   const websitePhoneBlock =
     website || phone ? (
       <div
-        className="flex min-w-0 flex-col gap-2 text-sm text-slate-700 dark:text-slate-300"
+        className="flex min-w-0 flex-col gap-1 text-[15px] text-slate-700 md:items-end dark:text-slate-300"
         onClick={(e) => e.stopPropagation()}
       >
         {website ? (
@@ -214,10 +231,10 @@ export function ProviderCard({
             href={website.startsWith('http') ? website : `https://${website}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-blue-600 hover:underline dark:text-blue-400"
-            title="Website"
+            className="font-semibold text-brand-600 hover:underline dark:text-brand-300"
+            title={website}
           >
-            {website}
+            {websiteHost(website)}
           </a>
         ) : null}
         {phone ? (
@@ -231,7 +248,7 @@ export function ProviderCard({
   return (
     <>
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-700 p-6 bg-surface dark:bg-slate-800 hover:bg-surface-muted dark:hover:bg-slate-800/80 cursor-pointer ${className}`}
+      className={`cursor-pointer rounded-2xl border border-slate-200 bg-surface p-5 transition-colors hover:border-brand-300 sm:p-6 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-500 ${className}`}
       role="button"
       onClick={openDetails}
     >
@@ -256,7 +273,7 @@ export function ProviderCard({
                 e.stopPropagation();
                 onEdit?.();
               }}
-              className="p-2 rounded-md text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="p-2 rounded-md text-slate-500 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 focus:outline-none focus:ring-2 focus:ring-brand-500"
               title="Edit provider"
               aria-label="Edit provider"
             >
@@ -285,7 +302,7 @@ export function ProviderCard({
               <img
                 src={imageUrl}
                 alt={`${name} logo`}
-                className="h-20 w-20 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
+                className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-slate-100 object-cover dark:border-slate-700 dark:bg-slate-800"
                 width={56}
                 height={56}
               />
@@ -345,7 +362,7 @@ export function ProviderCard({
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="font-bold rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="font-bold rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   aria-label="Close"
                 >
                   <X className="w-5 h-5" aria-hidden />
@@ -364,7 +381,7 @@ export function ProviderCard({
                         href={record.website.startsWith('http') ? record.website : `https://${record.website}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline dark:text-blue-400"
+                      className="text-brand-600 hover:underline dark:text-brand-300"
                     >
                         {record.website}
                     </a>
@@ -396,7 +413,7 @@ export function ProviderCard({
                       await loadReviews();
                     }
                   }}
-                  className="w-full flex items-center justify-between rounded-md border border-slate-200 dark:border-slate-700 px-3 py-2 text-left hover:bg-surface-muted dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full flex items-center justify-between rounded-md border border-slate-200 dark:border-slate-700 px-3 py-2 text-left hover:bg-surface-muted dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 >
                   <span className="text-sm font-medium text-slate-900 dark:text-slate-100">Reviews</span>
                   <ChevronDown
@@ -458,7 +475,7 @@ export function ProviderCard({
                     <SignInButton mode="modal">
                       <button
                         type="button"
-                        className="px-4 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-surface-muted dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="px-4 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-surface-muted dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
                       >
                         Sign in to rate
                       </button>
@@ -470,7 +487,7 @@ export function ProviderCard({
                       onClick={() => {
                         setShowReviewForm(true);
                       }}
-                      className="px-4 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-surface-muted disabled:opacity-50 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="px-4 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-surface-muted disabled:opacity-50 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       Rate
                     </button>
@@ -495,7 +512,7 @@ export function ProviderCard({
                       onChange={(e) => setReviewText(e.target.value)}
                       rows={3}
                       maxLength={2000}
-                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-900 p-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-900 p-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                       placeholder="Share a few words about your experience…"
                     />
                   </div>
@@ -509,7 +526,7 @@ export function ProviderCard({
                         setShowReviewForm(false);
                         setReviewError(null);
                       }}
-                      className="px-4 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-surface-muted dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="px-4 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-surface-muted dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       Cancel
                     </button>
@@ -558,7 +575,7 @@ export function ProviderCard({
                         }
                       }}
                       disabled={submittingReview}
-                      className="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="px-4 py-2 rounded-md bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       {submittingReview ? 'Submitting…' : 'Submit Review'}
                     </button>

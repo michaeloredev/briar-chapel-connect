@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 
 const serviceAccent = {
-  bg: 'bg-slate-100 dark:bg-slate-600',
+  bg: 'bg-slate-100 dark:bg-slate-700',
 } as const;
 
 export type ServiceItem = {

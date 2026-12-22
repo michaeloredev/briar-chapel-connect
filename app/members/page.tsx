@@ -110,7 +110,7 @@ export default function MembersPage() {
   }
 
   return (
-    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-slate-900 dark:to-slate-800">
+    <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mb-6 sm:mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Members</h1>
@@ -132,7 +132,7 @@ export default function MembersPage() {
                 type="checkbox"
                 checked={filters[role]}
                 onChange={() => toggleFilter(role)}
-                className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-800"
+                className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800"
               />
               <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${ROLE_BADGE_STYLES[role]}`}>
                 {ROLE_LABELS[role]}
@@ -205,7 +205,7 @@ export default function MembersPage() {
                           value={m.role}
                           disabled={updatingId === m.id}
                           onChange={(e) => handleRoleChange(m.id, e.target.value as AppRole)}
-                          className={`rounded-full px-2.5 py-1 text-xs font-medium border-0 cursor-pointer focus:ring-2 focus:ring-blue-500 ${ROLE_BADGE_STYLES[m.role]}`}
+                          className={`rounded-full px-2.5 py-1 text-xs font-medium border-0 cursor-pointer focus:ring-2 focus:ring-brand-500 ${ROLE_BADGE_STYLES[m.role]}`}
                         >
                           {(Object.keys(ROLE_LABELS) as AppRole[]).map((r) => (
                             <option key={r} value={r}>

@@ -12,10 +12,21 @@ import {
 } from '@/lib/data/news-categories';
 import { errorMessage, responseError } from '@/lib/utils/errors';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
+import { clearNewParam } from '@/lib/utils/new-param';
 
-/** Posting form at the top of the feed. */
-export default function NewsComposer() {
+/**
+ * Posting form at the top of the feed. `focusOnMount` (the page was reached
+ * from the header's Post menu) puts the cursor in the text box.
+ */
+export default function NewsComposer({ focusOnMount = false }: { focusOnMount?: boolean }) {
   const router = useRouter();
+  const textRef = React.useRef<HTMLTextAreaElement>(null);
+
+  React.useEffect(() => {
+    if (!focusOnMount) return;
+    textRef.current?.focus();
+    clearNewParam();
+  }, [focusOnMount]);
   const [content, setContent] = React.useState('');
   const [category, setCategory] = React.useState<NewsCategory>('chatter');
   const [photos, setPhotos] = React.useState<File[]>([]);
@@ -77,18 +88,19 @@ export default function NewsComposer() {
   }
 
   const field =
-    'rounded-lg border border-slate-300 bg-surface px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
+    'rounded-lg border border-slate-300 bg-surface px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
 
   return (
     <>
       <form
         onSubmit={onSubmit}
-        className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+        className="rounded-2xl border border-slate-200 bg-surface p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-800"
       >
         <label htmlFor="news-content" className="sr-only">
           Your post
         </label>
         <textarea
+          ref={textRef}
           id="news-content"
           value={content}
           onChange={(e) => setContent(e.target.value)}
@@ -113,7 +125,7 @@ export default function NewsComposer() {
                 <button
                   type="button"
                   onClick={() => setPhotos((prev) => prev.filter((_, j) => j !== i))}
-                  className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   aria-label={`Remove photo ${i + 1}`}
                 >
                   <X className="h-3.5 w-3.5" aria-hidden />
@@ -173,7 +185,7 @@ export default function NewsComposer() {
           <button
             type="submit"
             disabled={submitting || !content.trim()}
-            className="ml-auto inline-flex min-h-11 items-center rounded-full bg-blue-600 px-6 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60 dark:focus:ring-offset-slate-800"
+            className="ml-auto inline-flex min-h-11 items-center rounded-full bg-brand-600 px-6 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 shadow-sm hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-60 dark:focus:ring-offset-slate-800"
           >
             {submitting ? 'Posting…' : 'Post'}
           </button>

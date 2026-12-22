@@ -6,7 +6,7 @@ vi.mock('@/lib/api/upload', () => ({
   storageObjectPath: vi.fn(),
 }));
 
-const { LISTING_LIFETIME_DAYS, WARNING_DAYS_BEFORE, listingCutoff, warningCutoff, expiryWarningEmail, listingExpiresAt } =
+const { LISTING_LIFETIME_DAYS, WARNING_DAYS_BEFORE, listingCutoff, warningCutoff, expiryWarningEmail, listingExpiresAt, listingEndsLabel } =
   await import('@/lib/api/marketplace-cleanup');
 
 describe('listingCutoff', () => {
@@ -53,5 +53,26 @@ describe('listingExpiresAt', () => {
     expect(listingExpiresAt('2026-08-01T12:00:00Z', new Date('2026-12-01T09:00:00Z')).toISOString()).toBe(
       '2026-12-04T09:00:00.000Z',
     );
+  });
+});
+
+describe('listingEndsLabel', () => {
+  const now = new Date('2026-12-08T12:00:00Z');
+  const daysAgo = (n: number) => new Date(now.getTime() - n * 24 * 60 * 60 * 1000).toISOString();
+
+  it('says nothing for a listing with time left', () => {
+    expect(listingEndsLabel(daysAgo(2), null, now)).toBeNull();
+    expect(listingEndsLabel(daysAgo(17), null, now)).toBeNull();
+  });
+
+  it('counts down the last days from the warning', () => {
+    expect(listingEndsLabel(daysAgo(19), daysAgo(1), now)).toBe('Ends in 2 days');
+    expect(listingEndsLabel(daysAgo(20), daysAgo(2), now)).toBe('Ends tomorrow');
+    expect(listingEndsLabel(daysAgo(21), daysAgo(3), now)).toBe('Ends today');
+  });
+
+  it('gives a late-warned listing its full notice', () => {
+    // 30 days old but only just warned: three more days, not gone today.
+    expect(listingEndsLabel(daysAgo(30), now.toISOString(), now)).toBe('Ends in 3 days');
   });
 });

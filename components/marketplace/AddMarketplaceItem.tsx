@@ -9,12 +9,20 @@ import { MARKETPLACE_CATEGORIES } from '@/lib/data/marketplace-categories';
 import { errorMessage, responseError } from '@/lib/utils/errors';
 import type { Database } from '@/lib/supabase/types';
 import { MAX_POST_PHOTOS } from '@/lib/data/photo-limits';
+import { clearNewParam } from '@/lib/utils/new-param';
 
 type Condition = Database['public']['Tables']['marketplace_items']['Row']['condition'];
 
-export function AddMarketplaceItemButton({ className = '' }: { className?: string }) {
+export function AddMarketplaceItemButton({
+  className = '',
+  defaultOpen = false,
+}: {
+  className?: string;
+  /** Start with the form open: the page was reached from the header's Post menu. */
+  defaultOpen?: boolean;
+}) {
   const router = useRouter();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(defaultOpen);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -57,6 +65,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
   function closeModal() {
     revokeCropUrl();
     setOpen(false);
+    clearNewParam();
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -131,7 +140,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
     <>
       <button
         type="button"
-        className={`inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-white text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`}
+        className={`inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-white dark:bg-brand-200 dark:text-slate-900 text-sm font-medium hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 ${className}`}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -156,7 +165,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">List an Item</h2>
               <button
                 type="button"
-                className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="p-1 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 onClick={() => !loading && closeModal()}
                 aria-label="Close"
               >
@@ -173,7 +182,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   placeholder="What are you selling?"
                 />
               </div>
@@ -184,7 +193,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                   rows={4}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   placeholder="Describe condition, dimensions, pickup details…"
                 />
               </div>
@@ -195,7 +204,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     {MARKETPLACE_CATEGORIES.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -210,7 +219,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     inputMode="decimal"
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     placeholder="0"
                   />
                 </div>
@@ -219,7 +228,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                   <select
                     value={condition}
                     onChange={(e) => setCondition(e.target.value as Condition)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     <option value="new">New</option>
                     <option value="like_new">Like new</option>
@@ -233,7 +242,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                   <input
                     value={locationText}
                     onChange={(e) => setLocationText(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     placeholder="Road"
                   />
                 </div>
@@ -245,7 +254,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                     required
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     placeholder="e.g. name@example.com or (555) 123-4567"
                   />
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">This will be visible to buyers.</p>
@@ -271,7 +280,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                         <button
                           type="button"
                           onClick={() => removePhoto(i)}
-                          className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="absolute -right-1.5 -top-1.5 rounded-full bg-slate-900/80 p-0.5 text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
                           aria-label={`Remove photo ${i + 1}`}
                         >
                           <X className="h-3.5 w-3.5" aria-hidden />
@@ -323,7 +332,7 @@ export function AddMarketplaceItemButton({ className = '' }: { className?: strin
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   disabled={loading || uploading || !contact.trim()}
                 >
                   {loading || uploading ? 'Saving…' : 'Save'}

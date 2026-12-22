@@ -61,7 +61,7 @@ function PendingCard({ p }: { p: PendingProvider }) {
             type="button"
             disabled={busy}
             onClick={approve}
-            className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
           >
             <Check className="h-4 w-4" aria-hidden />
             {busy ? 'Approving…' : 'Approve'}
@@ -82,7 +82,7 @@ function PendingCard({ p }: { p: PendingProvider }) {
         {p.website ? (
           <li className="inline-flex items-center gap-1.5">
             <Globe className="h-4 w-4 text-slate-400" aria-hidden />
-            <a href={p.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline dark:text-blue-400">
+            <a href={p.website} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline dark:text-brand-300">
               {p.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
             </a>
           </li>

@@ -61,7 +61,7 @@ export default function PhotoGallery({
             type="button"
             onClick={() => setIndex(i)}
             aria-label={many ? `Open ${label.toLowerCase()} ${i + 1} of ${count}` : `Open ${label.toLowerCase()}`}
-            className="block overflow-hidden rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="block overflow-hidden rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <img
               src={src}

@@ -115,7 +115,7 @@ export default function SignupCard({ signup, canParticipate }: { signup: SignupV
                       setClaimingSlot(slot.id);
                       setNote('');
                     }}
-                    className="rounded-full bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="rounded-full bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     Sign up
                   </button>
@@ -139,12 +139,12 @@ export default function SignupCard({ signup, canParticipate }: { signup: SignupV
                     onChange={(e) => setNote(e.target.value)}
                     maxLength={SIGNUP_LIMITS.note}
                     placeholder="Add a note (optional), e.g. “bringing brownies”"
-                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                   <button
                     type="submit"
                     disabled={busy}
-                    className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60"
+                    className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white dark:bg-brand-200 dark:text-slate-900 hover:bg-brand-700 dark:hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60"
                   >
                     {busy ? 'Saving…' : 'Confirm'}
                   </button>
@@ -192,7 +192,7 @@ export default function SignupCard({ signup, canParticipate }: { signup: SignupV
                 );
                 setClosing(false);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <Lock className="h-4 w-4" aria-hidden />
               Close sign-ups
