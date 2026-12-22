@@ -21,6 +21,10 @@ const rubik = Rubik({
 const atkinson = Atkinson_Hyperlegible_Next({
   variable: "--font-atkinson",
   subsets: ["latin"],
+  // next/font has no metrics for this face, so it can't build a size-matched
+  // fallback and warns on every request. Name the fallback ourselves instead.
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
