@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { SignedIn, SignedOut, SignInButton } from '@clerk/nextjs';
 import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/lib/supabase/types';
-import { PageHeader } from '@/components/common/PageHeader';
 import { AddMarketplaceItemButton } from '@/components/marketplace/AddMarketplaceItem';
 import { LISTING_LIFETIME_DAYS, listingEndsLabel } from '@/lib/api/marketplace-cleanup';
 import MarketplaceItemCard from '@/components/marketplace/MarketplaceItemCard';
@@ -62,27 +61,48 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
     console.error('Marketplace query error:', error.message);
   }
 
+  const listings = items ?? [];
+  const freeCount = listings.filter((i) => !(Number(i.price) > 0)).length;
+  const filtered = Boolean(q || categoryFilter || condition || min || max);
+  const summary = q
+    ? `${listings.length === 1 ? '1 listing' : `${listings.length} listings`} matching “${q}”`
+    : listings.length
+      ? `${listings.length === 1 ? '1 listing' : `${listings.length} listings`} from neighbors${
+          freeCount && categoryFilter !== 'free' ? `, ${freeCount} of them free` : ''
+        }. Each stays up for ${LISTING_LIFETIME_DAYS} days.`
+      : `Listings stay up for ${LISTING_LIFETIME_DAYS} days.`;
+
   return (
     <div className="flex-1 bg-linear-to-b from-page-top to-page-bottom dark:from-page-top-dark dark:to-page-bottom-dark">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <PageHeader
-          title="Marketplace"
-          description={`Buy, sell and give away with neighbors. Listings stay up for ${LISTING_LIFETIME_DAYS} days.`}
-          actions={
-            <>
-              <SignedIn>
-                <AddMarketplaceItemButton defaultOpen={newParam === '1'} />
-              </SignedIn>
-              <SignedOut>
-                <SignInButton mode="modal">
-                  <button className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100">
-                    List an item
-                  </button>
-                </SignInButton>
-              </SignedOut>
-            </>
-          }
-        />
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+          <div>
+            <h1 className="text-6xl font-bold tracking-tight text-slate-900 sm:text-7xl dark:text-white">Buy, sell, give away</h1>
+            <p className="mt-3 text-lg text-slate-700 dark:text-slate-300">
+              {summary}
+              {filtered ? (
+                <>
+                  {' '}
+                  <Link href="/marketplace" className="font-semibold text-brand-600 hover:underline dark:text-brand-300">
+                    Clear {q ? 'search' : 'filters'}
+                  </Link>
+                </>
+              ) : null}
+            </p>
+          </div>
+          <div>
+            <SignedIn>
+              <AddMarketplaceItemButton defaultOpen={newParam === '1'} />
+            </SignedIn>
+            <SignedOut>
+              <SignInButton mode="modal">
+                <button className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-200 dark:text-slate-900 dark:hover:bg-brand-100">
+                  List an item
+                </button>
+              </SignInButton>
+            </SignedOut>
+          </div>
+        </header>
 
         <div className="mb-8">
           <MarketplaceCategoryFilter
@@ -94,13 +114,8 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           />
         </div>
 
-        {items?.length ? (
-          <p className="mb-4 text-[15px] text-slate-600 dark:text-slate-300">
-            {items.length === 1 ? '1 listing' : `${items.length} listings`}
-          </p>
-        ) : null}
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-          {(items ?? []).map((item) => (
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
+          {listings.map((item) => (
             <Link
               key={item.id}
               href={`/marketplace/${item.id}`}
@@ -119,9 +134,9 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           ))}
         </div>
 
-        {!items?.length ? (
+        {!listings.length ? (
           <p className="border-t border-slate-200 pt-6 text-lg text-slate-600 dark:border-slate-700 dark:text-slate-300">
-            {q || categoryFilter || condition || min || max
+            {filtered
               ? 'Nothing matches those filters. Try another category or clear the search.'
               : 'Nothing listed yet. Be the first to post something.'}
           </p>
